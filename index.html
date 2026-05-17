@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Logic & Computer Engineering – MCQ Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --paper: #fffef9;
+    --ink: #1a1714;
+    --muted: #6b6560;
+    --rule: #ddd8ce;
+
+    /* Section accent colours */
+    --s1: #1b3a6b;   /* deep navy   – Boolean Algebra */
+    --s2: #2d6a4f;   /* forest green – K-Map */
+    --s3: #7b2d2d;   /* deep crimson – Combinational */
+    --s4: #4a3060;   /* royal purple – Digital Components */
+    --s5: #1a5276;   /* steel blue   – Flip Flops */
+    --s6: #7d5a00;   /* dark amber   – Multiplexers */
+
+    /* Hint palette */
+    --hint-bg: #f0faf4;
+    --hint-border: #27ae60;
+    --ans-bg: #fffbea;
+    --ans-border: #e0c040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Source Serif 4', Georgia, serif;
+    color: var(--ink);
+    line-height: 1.75;
+  }
+
+  /* ─── COVER ─────────────────────────────────────────── */
+  .cover {
+    background: linear-gradient(160deg, #0d1b2a 0%, #1b3a6b 50%, #2d4e8a 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 40px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 30px,
+      rgba(255,255,255,.03) 30px,
+      rgba(255,255,255,.03) 31px
+    );
+  }
+  .cover-badge {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,.4);
+    border-radius: 40px;
+    padding: 6px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    color: rgba(255,255,255,.8);
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,.4);
+  }
+  .cover-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,.75);
+    max-width: 580px;
+    margin: 0 auto 36px;
+  }
+  .cover-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #f0c040;
+  }
+  .stat-lbl {
+    font-size: .8rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+  }
+
+  /* ─── TABLE OF CONTENTS ─────────────────────────────── */
+  .toc {
+    background: var(--paper);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 60px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rule);
+    color: var(--ink);
+  }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    display: flex;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px dotted var(--rule);
+    font-size: .95rem;
+  }
+  .toc-dot {
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+  .toc-list li span { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--muted); }
+
+  /* ─── MAIN WRAPPER ──────────────────────────────────── */
+  .main { max-width: 900px; margin: 0 auto; padding: 0 0 80px; }
+
+  /* ─── SECTION HEADER ────────────────────────────────── */
+  .section-header {
+    color: #fff;
+    padding: 28px 50px 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 56px;
+    position: relative;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(255,255,255,.2);
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .section-title-group { flex: 1; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .7;
+    margin-bottom: 3px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .section-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    opacity: .25;
+    line-height: 1;
+  }
+
+  /* ─── QUESTION CARD ─────────────────────────────────── */
+  .q-block {
+    background: var(--paper);
+    border-left: 5px solid transparent;
+    padding: 30px 50px 26px;
+    border-bottom: 1px solid var(--rule);
+    transition: background .15s;
+  }
+  .q-block:hover { background: #fffef4; }
+
+  .q-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+
+  /* Options */
+  .options { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .options li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--rule);
+    background: #fafaf7;
+    font-size: .96rem;
+    cursor: default;
+    transition: border-color .12s;
+  }
+  .options li:hover { border-color: #bbb; }
+  .opt-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: .88rem;
+    min-width: 22px;
+    margin-top: 1px;
+    color: var(--muted);
+  }
+
+  /* Answer box */
+  .answer-box {
+    background: var(--ans-bg);
+    border-left: 5px solid var(--ans-border);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 16px;
+    font-size: .92rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .answer-box strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .82rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #a07800;
+  }
+  .answer-check { font-size: 1.1rem; }
+
+  /* Hint callout */
+  .hint-box {
+    background: var(--hint-bg);
+    border-left: 5px solid var(--hint-border);
+    border-radius: 0 10px 10px 0;
+    padding: 13px 18px;
+    font-size: .91rem;
+    color: #1a4530;
+    line-height: 1.55;
+  }
+  .hint-box .hint-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #27ae60;
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Section colour theming */
+  .sec-1 .section-header { background: var(--s1); }
+  .sec-1 .q-block { border-left-color: var(--s1); }
+  .sec-1 .opt-key { color: var(--s1); }
+
+  .sec-2 .section-header { background: var(--s2); }
+  .sec-2 .q-block { border-left-color: var(--s2); }
+  .sec-2 .opt-key { color: var(--s2); }
+
+  .sec-3 .section-header { background: var(--s3); }
+  .sec-3 .q-block { border-left-color: var(--s3); }
+  .sec-3 .opt-key { color: var(--s3); }
+
+  .sec-4 .section-header { background: var(--s4); }
+  .sec-4 .q-block { border-left-color: var(--s4); }
+  .sec-4 .opt-key { color: var(--s4); }
+
+  .sec-5 .section-header { background: var(--s5); }
+  .sec-5 .q-block { border-left-color: var(--s5); }
+  .sec-5 .opt-key { color: var(--s5); }
+
+  .sec-6 .section-header { background: var(--s6); }
+  .sec-6 .q-block { border-left-color: var(--s6); }
+  .sec-6 .opt-key { color: var(--s6); }
+
+  /* Footer */
+  .footer {
+    background: #1a1714;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 28px;
+    font-size: .82rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .06em;
+  }
+
+  @media (max-width: 640px) {
+    .toc, .q-block { padding-left: 22px; padding-right: 22px; }
+    .section-header { padding: 22px 22px; }
+    .cover { padding: 50px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-badge">📚 Comprehensive Exam Preparation</div>
+  <h1>Digital Logic &amp;<br>Computer Engineering</h1>
+  <p class="cover-sub">A complete theoretical MCQ bank drawn exclusively from six lecture files covering the full course curriculum.</p>
+  <div class="cover-stats">
+    <div class="stat"><span class="stat-num">160</span><span class="stat-lbl">Questions</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-lbl">Sections</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-lbl">Options Each</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-lbl">Theory-Based</span></div>
+  </div>
+</div>
+
+<!-- ══════════ TABLE OF CONTENTS ══════════ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li><span class="toc-dot" style="background:var(--s1)"></span>Section 1 — Boolean Algebra &amp; Digital Logic<span>31 Questions</span></li>
+    <li><span class="toc-dot" style="background:var(--s2)"></span>Section 2 — Karnaugh Map (K-Map)<span>24 Questions</span></li>
+    <li><span class="toc-dot" style="background:var(--s3)"></span>Section 3 — Combinational Circuits<span>22 Questions</span></li>
+    <li><span class="toc-dot" style="background:var(--s4)"></span>Section 4 — Digital Components<span>24 Questions</span></li>
+    <li><span class="toc-dot" style="background:var(--s5)"></span>Section 5 — Flip Flops<span>31 Questions</span></li>
+    <li><span class="toc-dot" style="background:var(--s6)"></span>Section 6 — Multiplexers &amp; Registers<span>21 Questions</span></li>
+  </ul>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="main">
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║   SECTION 1 — BOOLEAN ALGEBRA & DIGITAL LOGIC   ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<div class="sec-1">
+  <div class="section-header">
+    <div class="section-icon">①</div>
+    <div class="section-title-group">
+      <div class="section-label">Lecture 1</div>
+      <div class="section-title">Boolean Algebra &amp; Digital Logic</div>
+    </div>
+    <div class="section-count">31</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-block">
+    <div class="q-number">Question 01</div>
+    <p class="q-text">What is the correct definition of Boolean algebra as presented in the lecture?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A number system that uses base-2 representation for all arithmetic operations.</li>
+      <li><span class="opt-key">B</span>A mathematical system for the manipulation of variables that can have one of two values.</li>
+      <li><span class="opt-key">C</span>A set of rules governing the design of sequential logic circuits.</li>
+      <li><span class="opt-key">D</span>An algebraic structure defined over the real numbers using binary operators.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Boolean algebra is explicitly defined as working with variables that hold exactly one of two possible values — it is a mathematical manipulation system, not simply a number system.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-block">
+    <div class="q-number">Question 02</div>
+    <p class="q-text">In digital systems, the two values used in Boolean algebra are represented as which of the following pairs?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Positive and Negative</li>
+      <li><span class="opt-key">B</span>Real and Imaginary</li>
+      <li><span class="opt-key">C</span>"On" and "Off," 1 and 0, or "High" and "Low"</li>
+      <li><span class="opt-key">D</span>Decimal and Hexadecimal</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>In formal logic, the two values are "true" and "false." In digital systems, the same two values manifest as on/off, 1/0, or high/low — all equivalent representations.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-block">
+    <div class="q-number">Question 03</div>
+    <p class="q-text">What are the three common Boolean operators that are used to create Boolean expressions from Boolean variables?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>ADD, SUBTRACT, MULTIPLY</li>
+      <li><span class="opt-key">B</span>AND, OR, NOT</li>
+      <li><span class="opt-key">C</span>NAND, NOR, XNOR</li>
+      <li><span class="opt-key">D</span>XOR, XNOR, BUFFER</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explicitly lists AND, OR, and NOT as the three common Boolean operators used to build Boolean expressions.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-block">
+    <div class="q-number">Question 04</div>
+    <p class="q-text">According to the lecture, what is a logic gate?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A software module that evaluates Boolean expressions.</li>
+      <li><span class="opt-key">B</span>An electronic device that produces a result based on two or more input values.</li>
+      <li><span class="opt-key">C</span>A mechanical switch used in early computing machines.</li>
+      <li><span class="opt-key">D</span>A storage element that holds one binary value at a time.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A gate is an electronic device — not a software module or mechanical switch — that produces an output result based on two or more input values.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-block">
+    <div class="q-number">Question 05</div>
+    <p class="q-text">In reality, how many transistors do logic gates typically consist of?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Exactly one transistor per gate</li>
+      <li><span class="opt-key">B</span>One to six transistors</li>
+      <li><span class="opt-key">C</span>Ten to twenty transistors</li>
+      <li><span class="opt-key">D</span>Hundreds of transistors</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states that gates consist of one to six transistors, but digital designers think of them as a single unit for simplicity.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-block">
+    <div class="q-number">Question 06</div>
+    <p class="q-text">What is a universal logic gate?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A gate that requires exactly two inputs to produce any Boolean output.</li>
+      <li><span class="opt-key">B</span>A gate that can implement any Boolean function without using any other gate type.</li>
+      <li><span class="opt-key">C</span>A gate that is compatible with all circuit technology families (TTL, CMOS, etc.).</li>
+      <li><span class="opt-key">D</span>A gate that works universally across all programming languages.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A universal gate can implement ANY Boolean function by itself — no other gate types are needed. Both NAND and NOR are universal gates.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-block">
+    <div class="q-number">Question 07</div>
+    <p class="q-text">Which of the following lists all the types of universal gates mentioned in the lecture?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>AND, OR, NOT</li>
+      <li><span class="opt-key">B</span>AND-OR-NOT, NAND, NOR, AND-XOR-NOT</li>
+      <li><span class="opt-key">C</span>NAND, NOR, XNOR</li>
+      <li><span class="opt-key">D</span>Buffer, Inverter, NAND</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture lists four types of universal gate sets: AND-OR-NOT, NAND, NOR, and AND-XOR-NOT.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-block">
+    <div class="q-number">Question 08</div>
+    <p class="q-text">The AND operator is also known as which of the following?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Boolean Sum</li>
+      <li><span class="opt-key">B</span>Boolean Quotient</li>
+      <li><span class="opt-key">C</span>Boolean Product</li>
+      <li><span class="opt-key">D</span>Boolean Complement</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The AND operator is called the Boolean product; the OR operator is called the Boolean sum.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-block">
+    <div class="q-number">Question 09</div>
+    <p class="q-text">The NOT operation is most often designated by which symbol? It is sometimes indicated by which alternatives?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>An asterisk (*); alternatively a plus sign (+) or a circle (○)</li>
+      <li><span class="opt-key">B</span>An overbar; alternatively a prime mark (') or an "elbow" (¬)</li>
+      <li><span class="opt-key">C</span>A vertical bar (|); alternatively a slash (/) or a tilde (~)</li>
+      <li><span class="opt-key">D</span>A circumflex (^); alternatively an underline (_) or an arrow (→)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The overbar is the primary notation; the prime mark (') and elbow (¬) are the two alternatives mentioned in the lecture for designating NOT.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-block">
+    <div class="q-number">Question 10</div>
+    <p class="q-text">Which of the following correctly states the three minimum requirements for a Boolean function?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>At least one real-number variable, one arithmetic operator, and one output.</li>
+      <li><span class="opt-key">B</span>At least one Boolean variable, at least one Boolean operator, and at least one input from {0,1}; it produces an output also in {0,1}.</li>
+      <li><span class="opt-key">C</span>Exactly two variables, one AND gate, and exactly one output.</li>
+      <li><span class="opt-key">D</span>Any number of variables and operators, as long as the output is binary.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture specifies three "at least" requirements — one Boolean variable, one Boolean operator, and one input from {0,1} — and the output must also be in {0,1}.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-block">
+    <div class="q-number">Question 11</div>
+    <p class="q-text">What is the correct order of precedence for Boolean operators (from highest to lowest)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>OR → AND → NOT</li>
+      <li><span class="opt-key">B</span>AND → NOT → OR</li>
+      <li><span class="opt-key">C</span>NOT → AND → OR</li>
+      <li><span class="opt-key">D</span>NOT → OR → AND</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explicitly states: "The NOT operator has highest priority, followed by AND and then OR." This mirrors the structure of regular arithmetic (exponents > multiplication > addition).</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-block">
+    <div class="q-number">Question 12</div>
+    <p class="q-text">Which Boolean identity law states that ANDing a variable with 1 returns the variable itself (1·x = x)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Null Law</li>
+      <li><span class="opt-key">B</span>Idempotent Law</li>
+      <li><span class="opt-key">C</span>Identity Law</li>
+      <li><span class="opt-key">D</span>Inverse Law</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The Identity Law states: AND form: 1·x = x; OR form: 0+x = x. The element leaves the variable's identity unchanged.</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-block">
+    <div class="q-number">Question 13</div>
+    <p class="q-text">Which Boolean law states that ANDing any variable with 0 always results in 0 (0·x = 0)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Idempotent Law</li>
+      <li><span class="opt-key">B</span>Null Law</li>
+      <li><span class="opt-key">C</span>Absorption Law</li>
+      <li><span class="opt-key">D</span>Inverse Law</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Null Law: 0·x = 0 (AND form); 1+x = 1 (OR form). The "null" element annihilates the expression.</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-block">
+    <div class="q-number">Question 14</div>
+    <p class="q-text">The Inverse Law in Boolean algebra states which of the following?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>x AND x = x ; x OR x = x</li>
+      <li><span class="opt-key">B</span>x AND x̄ = 0 ; x OR x̄ = 1</li>
+      <li><span class="opt-key">C</span>x AND (x̄) = 1 ; x OR (x̄) = 0</li>
+      <li><span class="opt-key">D</span>x̄̄ = x̄</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Inverse Law: x·x̄ = 0 (a variable ANDed with its complement is always 0); x+x̄ = 1 (a variable ORed with its complement is always 1).</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-block">
+    <div class="q-number">Question 15</div>
+    <p class="q-text">Which law confirms that the double complement of a variable returns the original variable (x̄̄ = x)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Absorption Law</li>
+      <li><span class="opt-key">B</span>Inverse Law</li>
+      <li><span class="opt-key">C</span>Idempotent Law</li>
+      <li><span class="opt-key">D</span>Double Complement Law</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The Double Complement Law (also called Double Negation) states that complementing a variable twice yields the original variable: x̄̄ = x.</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-block">
+    <div class="q-number">Question 16</div>
+    <p class="q-text">DeMorgan's Law states which of the following relationships?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>(xy)' = x' · y' and (x+y)' = x' + y'</li>
+      <li><span class="opt-key">B</span>(xy)' = x' + y' and (x+y)' = x' · y'</li>
+      <li><span class="opt-key">C</span>(xy) = x + y and (x+y) = x · y</li>
+      <li><span class="opt-key">D</span>(xy)' = x + y and (x+y)' = x · y</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>DeMorgan's law: complement of a product = sum of complements; complement of a sum = product of complements. To apply it broadly: replace variables with complements and swap AND⟷OR.</div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-block">
+    <div class="q-number">Question 17</div>
+    <p class="q-text">Why is it sometimes more economical to build a circuit using the complement of a function and then complementing the result?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Because complement circuits always use fewer power supplies.</li>
+      <li><span class="opt-key">B</span>Because the complement may result in a simpler expression requiring fewer gates.</li>
+      <li><span class="opt-key">C</span>Because DeMorgan's law requires the complement to be taken before any simplification.</li>
+      <li><span class="opt-key">D</span>Because all Boolean functions must be expressed in complement form first.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states it is "sometimes more economical" because the complement of a function can be a simpler expression, resulting in a smaller, cheaper, faster circuit.</div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-block">
+    <div class="q-number">Question 18</div>
+    <p class="q-text">What are the two canonical (standardized) forms of Boolean expressions?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Sum-of-Variables (SOV) and Product-of-Variables (POV)</li>
+      <li><span class="opt-key">B</span>Sum-of-Products (SOP) and Product-of-Sums (POS)</li>
+      <li><span class="opt-key">C</span>Sum-of-Gates (SOG) and Product-of-Gates (POG)</li>
+      <li><span class="opt-key">D</span>Normal Form and Reduced Form</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Designers express Boolean functions in canonical (standardized) form to eliminate confusion. The two forms are SOP (ANDed variables ORed together) and POS (ORed variables ANDed together).</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-block">
+    <div class="q-number">Question 19</div>
+    <p class="q-text">In the Sum-of-Products (SOP) form, when converting from a truth table, which rows are used to build the expression?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The rows where the function output is 0 (false)</li>
+      <li><span class="opt-key">B</span>The rows where the function output is 1 (true)</li>
+      <li><span class="opt-key">C</span>All rows regardless of the output value</li>
+      <li><span class="opt-key">D</span>Only rows with an even number of input 1s</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>For SOP, we are interested in variable combinations that make the function TRUE (=1). Each such group of variable values is ANDed, and all groups are ORed together.</div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-block">
+    <div class="q-number">Question 20</div>
+    <p class="q-text">Why do designers always want to reduce Boolean functions to their simplest form?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Because canonical forms are always more accurate than complex forms.</li>
+      <li><span class="opt-key">B</span>Because simpler circuits are cheaper to build, consume less power, and run faster.</li>
+      <li><span class="opt-key">C</span>Because complex circuits are illegal in commercial chip manufacturing.</li>
+      <li><span class="opt-key">D</span>Because Boolean identities require functions to always be in reduced form.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explicitly states: "Simpler circuits are cheaper to build, consume less power, and run faster than complex circuits."</div>
+  </div>
+
+
+  <!-- ══ SANFOUNDRY ADDITIONS – SECTION 1 ══ -->
+  <div class="q-block">
+    <div class="q-number">Question S1-01 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">In Boolean algebra, the OR operation is governed by which properties?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Associative properties only</li>
+      <li><span class="opt-key">B</span>Commutative properties only</li>
+      <li><span class="opt-key">C</span>Distributive properties only</li>
+      <li><span class="opt-key">D</span>All of the mentioned (Associative, Commutative, and Distributive)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The OR operation satisfies all three: Associative: A+(B+C)=(A+B)+C; Commutative: A+B=B+A; Distributive: A+BC=(A+B)(A+C).</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-02 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which of the following correctly expresses the Absorption Law of Boolean algebra?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A + AB = A</li>
+      <li><span class="opt-key">B</span>A + AB = B</li>
+      <li><span class="opt-key">C</span>AB + AA' = A</li>
+      <li><span class="opt-key">D</span>A + B = B + A</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Absorption Law: A + AB = A. Proof: A + AB = A(1+B) = A·1 = A (since 1+B=1 by Null Law). The variable A "absorbs" the product AB.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-03 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which logic gates are known as universal gates because they can implement any Boolean function independently?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>OR and NOR</li>
+      <li><span class="opt-key">B</span>AND and NAND</li>
+      <li><span class="opt-key">C</span>NAND and NOR</li>
+      <li><span class="opt-key">D</span>NOT and XOR</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>NAND and NOR are the two single-gate universal gates. Each can independently implement AND, OR, NOT, and therefore any Boolean function. AND and OR alone are not universal (they cannot produce NOT).</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-04 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which logic gate produces a HIGH output when both of its inputs are the same (either both 0 or both 1)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>XOR gate</li>
+      <li><span class="opt-key">B</span>NAND gate</li>
+      <li><span class="opt-key">C</span>NOR gate</li>
+      <li><span class="opt-key">D</span>XNOR gate</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>XNOR (Exclusive-NOR / Equivalence) produces a 1 when both inputs are identical: A=0,B=0→1; A=1,B=1→1. XOR is the opposite: output=1 when inputs differ.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-05 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which statement correctly describes a logic gate regarding the number of input and output signals?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Logic gates have one or more input signals but only one output signal</li>
+      <li><span class="opt-key">B</span>Logic gates have exactly one input and one output signal</li>
+      <li><span class="opt-key">C</span>Logic gates are analog circuits with multiple outputs</li>
+      <li><span class="opt-key">D</span>Logic gates have only one input but many output signals</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A logic gate always has exactly one output but can have one or more inputs. A NOT gate has 1 input; AND/OR/NAND/NOR/XOR typically have 2+ inputs — all produce exactly 1 output.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-06 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">How many basic logic gates are there in digital electronics?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>1</li>
+      <li><span class="opt-key">B</span>2</li>
+      <li><span class="opt-key">C</span>3</li>
+      <li><span class="opt-key">D</span>4</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>There are exactly 3 basic (fundamental) logic gates: AND, OR, and NOT. All other gates (NAND, NOR, XOR, XNOR) are derived from combinations of these three basic gates.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-07 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A single transistor can be used to build which digital logic gate?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>AND gate</li>
+      <li><span class="opt-key">B</span>OR gate</li>
+      <li><span class="opt-key">C</span>NOT gate</li>
+      <li><span class="opt-key">D</span>NAND gate</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A single transistor acts as an electronic switch/inverter: when the base (input) is LOW, the collector (output) is HIGH; when the base is HIGH, the collector is LOW. This is exactly the NOT (inverter) operation.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-08 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">How many truth table entries (rows) are necessary for a four-input circuit?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>4</li>
+      <li><span class="opt-key">B</span>8</li>
+      <li><span class="opt-key">C</span>12</li>
+      <li><span class="opt-key">D</span>16</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>For n inputs, the truth table has 2ⁿ rows. For 4 inputs: 2⁴ = 16 rows. Each row represents a unique combination of the 4 binary inputs (0000 through 1111).</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-09 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">When two inputs of a NAND gate are shorted together (connected to the same signal), the resulting gate is equivalent to which gate?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>AND gate</li>
+      <li><span class="opt-key">B</span>OR gate</li>
+      <li><span class="opt-key">C</span>NAND gate</li>
+      <li><span class="opt-key">D</span>NOT gate</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>When both NAND inputs are the same signal A: Y = (A·A)' = (A)' = A'. This is the Boolean expression for a NOT (inverter) gate. NAND with tied inputs = NOT.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-10 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The output of a logic gate is 1 when all inputs are at logic 0. The gate is identified as which of the following?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>NAND or XOR</li>
+      <li><span class="opt-key">B</span>OR or XNOR</li>
+      <li><span class="opt-key">C</span>AND or XOR</li>
+      <li><span class="opt-key">D</span>NOR or XNOR</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>NOR: output=1 only when ALL inputs are 0. XNOR: output=1 when both inputs are equal (both 0 OR both 1). Both give output=1 when all inputs=0. NAND gives 1 for all-zero inputs too but NOR is the primary answer here per Sanfoundry.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S1-11 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What is the simplified result of the Boolean expression (A + B)(A + C) using Boolean identities?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>AB + AC</li>
+      <li><span class="opt-key">B</span>A + BC</li>
+      <li><span class="opt-key">C</span>A·B·C</li>
+      <li><span class="opt-key">D</span>A + B + C</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>(A+B)(A+C) = A·A + A·C + A·B + BC = A + AC + AB + BC = A(1+C+B) + BC = A·1 + BC = A + BC. This uses the Distributive and Null laws.</div>
+  </div>
+
+</div><!-- end sec-1 -->
+
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║   SECTION 2 — KARNAUGH MAP (K-MAP)              ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<div class="sec-2">
+  <div class="section-header">
+    <div class="section-icon">②</div>
+    <div class="section-title-group">
+      <div class="section-label">Lecture 2</div>
+      <div class="section-title">Karnaugh Map (K-Map)</div>
+    </div>
+    <div class="section-count">24</div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-block">
+    <div class="q-number">Question 21</div>
+    <p class="q-text">What are the two main methods for minimizing Boolean expressions presented in Lecture 2?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Algebraic manipulation and Quine-McCluskey method</li>
+      <li><span class="opt-key">B</span>Laws of Boolean Algebra and Karnaugh Maps (K-Maps)</li>
+      <li><span class="opt-key">C</span>Truth tables and Venn diagrams</li>
+      <li><span class="opt-key">D</span>Logic simulation and hardware verification</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture's opening diagram shows exactly two branches for Boolean minimization: "By Using Laws of Boolean Algebra" and "By Using Karnaugh Maps."</div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-block">
+    <div class="q-number">Question 22</div>
+    <p class="q-text">What is a Karnaugh Map (K-Map)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A hardware chip that automatically minimizes logic circuits.</li>
+      <li><span class="opt-key">B</span>A graphical representation that provides a systematic method for simplifying Boolean expressions.</li>
+      <li><span class="opt-key">C</span>A software algorithm that generates truth tables from Boolean expressions.</li>
+      <li><span class="opt-key">D</span>A timing diagram used to analyze sequential circuit behavior.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The K-Map is a graphical (visual) tool that gives a systematic method — not an algebraic one — for Boolean simplification.</div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-block">
+    <div class="q-number">Question 23</div>
+    <p class="q-text">For a Boolean expression with n variables, how many cells does its K-Map require?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>n cells</li>
+      <li><span class="opt-key">B</span>2n cells</li>
+      <li><span class="opt-key">C</span>2ⁿ cells</li>
+      <li><span class="opt-key">D</span>n² cells</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The number of cells equals 2ⁿ where n is the number of variables: 2 variables → 4 cells; 3 variables → 8 cells; 4 variables → 16 cells.</div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-block">
+    <div class="q-number">Question 24</div>
+    <p class="q-text">What is the grid size (dimensions) of a three-variable K-Map?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>2 × 2</li>
+      <li><span class="opt-key">B</span>4 × 4</li>
+      <li><span class="opt-key">C</span>2 × 4</li>
+      <li><span class="opt-key">D</span>3 × 3</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A 3-variable K-Map has 2³ = 8 cells arranged in a 2 × 4 grid. A 4-variable K-Map uses a 4 × 4 grid (16 cells).</div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-block">
+    <div class="q-number">Question 25</div>
+    <p class="q-text">Why are the column (or row) labels in a K-Map ordered as 00, 01, 11, 10 rather than 00, 01, 10, 11?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>To create a random ordering that makes simplification harder.</li>
+      <li><span class="opt-key">B</span>Because Gray code ordering ensures adjacent cells differ by only one bit, enabling valid grouping.</li>
+      <li><span class="opt-key">C</span>To match the binary counting sequence exactly.</li>
+      <li><span class="opt-key">D</span>Because it matches the standard truth table ordering.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>This ordering (Gray code) ensures that any two adjacent cells differ in exactly one variable, which is the mathematical basis for the cancellation that makes K-Map simplification work.</div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="q-block">
+    <div class="q-number">Question 26</div>
+    <p class="q-text">According to K-Map Rule 1, which cells can legitimately be grouped together?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>0s and 1s can be freely mixed within any group.</li>
+      <li><span class="opt-key">B</span>Only 0s with 0s, or 1s with 1s; 0s and 1s cannot be grouped together.</li>
+      <li><span class="opt-key">C</span>Only the four corner cells can be grouped together.</li>
+      <li><span class="opt-key">D</span>Only cells in the same row may be grouped.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Rule 1: We group 0s with 0s (for POS) or 1s with 1s (for SOP). The two values can never be mixed in a single group.</div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="q-block">
+    <div class="q-number">Question 27</div>
+    <p class="q-text">How is a "don't care" condition (represented by X) handled when forming K-Map groups?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>X cells must always be grouped separately from 0s and 1s.</li>
+      <li><span class="opt-key">B</span>X cells can be grouped with either 0s or 1s to form larger groups, and can be ignored if not needed.</li>
+      <li><span class="opt-key">C</span>X cells must always be treated as 0s.</li>
+      <li><span class="opt-key">D</span>X cells must always be treated as 1s.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Don't care conditions give flexibility: X can join 0-groups OR 1-groups to make them larger. If all 0s and 1s are already grouped, remaining X's can simply be ignored.</div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="q-block">
+    <div class="q-number">Question 28</div>
+    <p class="q-text">K-Map Rule 3 states that the number of cells in any valid group must be a power of 2. Which of the following is NOT a valid group size?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>4 cells</li>
+      <li><span class="opt-key">B</span>8 cells</li>
+      <li><span class="opt-key">C</span>6 cells</li>
+      <li><span class="opt-key">D</span>16 cells</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Valid group sizes are 1, 2, 4, 8, 16 — all powers of 2. A group of 6 cells is not a power of 2 and therefore invalid.</div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="q-block">
+    <div class="q-number">Question 29</div>
+    <p class="q-text">According to K-Map Rule 4, what shapes are valid for K-Map groups?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Any rectangular or L-shaped arrangement of cells</li>
+      <li><span class="opt-key">B</span>Only diagonal arrangements</li>
+      <li><span class="opt-key">C</span>Only horizontal or vertical rectangular groups — diagonal groups are forbidden</li>
+      <li><span class="opt-key">D</span>Any convex shape that does not cross the boundary</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Rule 4 is clear: groups can only be horizontal or vertical. Diagonal or any other irregular shape is not allowed.</div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="q-block">
+    <div class="q-number">Question 30</div>
+    <p class="q-text">K-Map Rule 5 states that each group should be as large as possible. Why is maximizing group size important?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Larger groups result in more terms in the final simplified expression.</li>
+      <li><span class="opt-key">B</span>Larger groups eliminate more variables, leading to a more simplified (fewer-literal) expression.</li>
+      <li><span class="opt-key">C</span>Larger groups ensure that the K-Map is completely filled with no empty cells.</li>
+      <li><span class="opt-key">D</span>Larger groups always include don't care conditions, which improves accuracy.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Every time a group doubles in size, one variable cancels out from the resulting term. Larger groups = fewer variables in the term = simpler expression.</div>
+  </div>
+
+  <!-- Q31 -->
+  <div class="q-block">
+    <div class="q-number">Question 31</div>
+    <p class="q-text">K-Map Rule 6 permits which special types of groupings that beginners often overlook?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Non-rectangular groupings and L-shaped groupings</li>
+      <li><span class="opt-key">B</span>Opposite-side (wrap-around) groupings and corner groupings</li>
+      <li><span class="opt-key">C</span>Diagonal groupings and single-cell groupings</li>
+      <li><span class="opt-key">D</span>Overlapping groupings of the same cells</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>K-Maps wrap around: cells on opposite edges (top↔bottom, left↔right) are logically adjacent and can form groups. The four corners of a 4-variable K-Map can also form a valid group of 4.</div>
+  </div>
+
+  <!-- Q32 -->
+  <div class="q-block">
+    <div class="q-number">Question 32</div>
+    <p class="q-text">K-Map Rule 7 states there should be as few groups as possible. Which other rule directly helps satisfy Rule 7?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Rule 1 (no mixing of 0s and 1s)</li>
+      <li><span class="opt-key">B</span>Rule 3 (power-of-2 group sizes)</li>
+      <li><span class="opt-key">C</span>Rule 5 (each group as large as possible)</li>
+      <li><span class="opt-key">D</span>Rule 4 (horizontal or vertical only)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explicitly states: "This Rule can be satisfied by the help of Rule 5." Larger groups cover more cells per group, so fewer groups total are needed.</div>
+  </div>
+
+  <!-- Q33 -->
+  <div class="q-block">
+    <div class="q-number">Question 33</div>
+    <p class="q-text">K-Map Rule 2 states that groups may overlap each other. What is the implication of this rule?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A cell containing a 1 can be included in multiple different groups simultaneously.</li>
+      <li><span class="opt-key">B</span>Only cells containing X (don't care) values may be shared between groups.</li>
+      <li><span class="opt-key">C</span>Overlapping groups always result in a contradiction in the final expression.</li>
+      <li><span class="opt-key">D</span>Only two groups are allowed to overlap at any one time.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Overlapping is allowed and useful: a single cell with value 1 can be part of multiple groups simultaneously, allowing each group to be made as large as possible.</div>
+  </div>
+
+  <!-- Q34 -->
+  <div class="q-block">
+    <div class="q-number">Question 34</div>
+    <p class="q-text">When using a K-Map to produce a Sum-of-Products (SOP) expression, which cells are grouped together?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Cells containing 0s</li>
+      <li><span class="opt-key">B</span>Cells containing 1s</li>
+      <li><span class="opt-key">C</span>Cells containing don't cares (X) only</li>
+      <li><span class="opt-key">D</span>All cells regardless of value</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>For SOP minimization, group the 1s. For POS minimization, group the 0s. The minterms (1s) produce the SOP form.</div>
+  </div>
+
+  <!-- Q35 -->
+  <div class="q-block">
+    <div class="q-number">Question 35</div>
+    <p class="q-text">A four-variable K-Map uses which grid size, and how many cells does it contain?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>2 × 4 grid, 8 cells</li>
+      <li><span class="opt-key">B</span>4 × 4 grid, 16 cells</li>
+      <li><span class="opt-key">C</span>2 × 2 grid, 4 cells</li>
+      <li><span class="opt-key">D</span>4 × 8 grid, 32 cells</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>4 variables → 2⁴ = 16 cells. A 4×4 grid provides exactly 16 cells for the four-variable K-Map.</div>
+  </div>
+
+  <!-- Q36 -->
+  <div class="q-block">
+    <div class="q-number">Question 36</div>
+    <p class="q-text">What is the first step when beginning to minimize a Boolean function using a K-Map?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Immediately form the largest possible groups without drawing the map.</li>
+      <li><span class="opt-key">B</span>Draw a K-Map of the appropriate size according to the number of variables, then fill cells with 0s and 1s per the function.</li>
+      <li><span class="opt-key">C</span>Convert the function to POS form before plotting it.</li>
+      <li><span class="opt-key">D</span>Apply DeMorgan's law to the function before using the K-Map.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The K-Map process: (1) draw a map sized by variable count, (2) fill cells with the function's 0s and 1s, (3) form groups per the seven rules, (4) read the simplified expression.</div>
+  </div>
+
+
+  <!-- ══ SANFOUNDRY ADDITIONS – SECTION 2 ══ -->
+  <div class="q-block">
+    <div class="q-number">Question S2-01 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A Karnaugh map (K-map) is an abstract form of which type of diagram, organized as a matrix of squares?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Venn Diagram</li>
+      <li><span class="opt-key">B</span>Cycle Diagram</li>
+      <li><span class="opt-key">C</span>Block Diagram</li>
+      <li><span class="opt-key">D</span>Triangular Diagram</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A K-map is an abstract form of a Venn diagram organized as a matrix of squares where each square represents a minterm or maxterm of the logic function.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-02 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">How many cells are present in a 4-variable K-Map?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>4 cells</li>
+      <li><span class="opt-key">B</span>8 cells</li>
+      <li><span class="opt-key">C</span>12 cells</li>
+      <li><span class="opt-key">D</span>16 cells</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Number of cells = 2ⁿ where n = number of variables. For 4 variables: 2⁴ = 16 cells arranged in a 4×4 grid.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-03 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which statement below best describes a Karnaugh map?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>It is simply a rearranged truth table</li>
+      <li><span class="opt-key">B</span>The K-map eliminates the need for using NAND and NOR gates</li>
+      <li><span class="opt-key">C</span>Variable complements can be eliminated entirely by using K-maps</li>
+      <li><span class="opt-key">D</span>A K-map can replace all Boolean rules</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A K-map is essentially a rearranged truth table. It is a pictorial representation of the truth table with a specific number of cells, where each cell represents a minterm or maxterm.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-04 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A K-map is primarily used for which purpose?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Logic minimization</li>
+      <li><span class="opt-key">B</span>Expression maximization</li>
+      <li><span class="opt-key">C</span>Summing of parity bits</li>
+      <li><span class="opt-key">D</span>Logic gate creation from scratch</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>K-map (invented by Maurice Karnaugh of Bell Labs in 1953) is a diagrammatic method for logic minimization. It is a pictorial view of the truth table, more efficient than purely algebraic Boolean simplification.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-05 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What are the two BEST methods of logic circuit simplification according to Sanfoundry?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Trial-and-error circuit evaluation and waveform analysis</li>
+      <li><span class="opt-key">B</span>Karnaugh mapping and waveform analysis</li>
+      <li><span class="opt-key">C</span>Boolean algebra and Karnaugh mapping</li>
+      <li><span class="opt-key">D</span>Boolean algebra and trial-and-error evaluation</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The two best simplification methods are Boolean Algebra (uses algebraic laws and identities) and Karnaugh Mapping (uses a graphical/pictorial approach). Both reduce Boolean expressions systematically.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-06 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Each "0" entry in a K-map square represents what term in Boolean algebra?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Minterm</li>
+      <li><span class="opt-key">B</span>Prime Implicant</li>
+      <li><span class="opt-key">C</span>Maxterm</li>
+      <li><span class="opt-key">D</span>Essential term</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A "0" entry in a K-map represents a Maxterm (a term where the output is LOW for a specific input combination). A "1" entry represents a Minterm. Grouping 1s gives SOP; grouping 0s gives POS.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-07 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Product-of-Sums (POS) expressions can be implemented using which logic circuit structures?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>2-level NAND logic only</li>
+      <li><span class="opt-key">B</span>2-level XOR logic only</li>
+      <li><span class="opt-key">C</span>2-level AND-OR logic only</li>
+      <li><span class="opt-key">D</span>Both 2-level OR-AND and 2-level NOR logic circuits</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>POS (Product of Sums = ORs ANDed together) maps to: (1) a 2-level OR-AND circuit (first level: OR gates; second level: AND gate), or equivalently (2) a 2-level NOR-NOR circuit by De Morgan's law.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S2-08 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Essential prime implicants in K-Map minimization are defined as:</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The largest groups possible that can be formed in the K-map</li>
+      <li><span class="opt-key">B</span>Prime implicants that cover an output of the function that no combination of other prime implicants can cover</li>
+      <li><span class="opt-key">C</span>All groups of size 1 in the K-map</li>
+      <li><span class="opt-key">D</span>Groups that include at least one don't care condition</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Essential prime implicants must be included in the final minimized expression because they cover at least one minterm that no other prime implicant covers. They are mandatory, not optional.</div>
+  </div>
+
+</div><!-- end sec-2 -->
+
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║   SECTION 3 — COMBINATIONAL CIRCUITS            ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<div class="sec-3">
+  <div class="section-header">
+    <div class="section-icon">③</div>
+    <div class="section-title-group">
+      <div class="section-label">Lecture 3</div>
+      <div class="section-title">Combinational Circuits</div>
+    </div>
+    <div class="section-count">22</div>
+  </div>
+
+  <!-- Q37 -->
+  <div class="q-block">
+    <div class="q-number">Question 37</div>
+    <p class="q-text">What is the definition of a combinational circuit?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A circuit that stores the previous state of its outputs and uses it to compute new outputs.</li>
+      <li><span class="opt-key">B</span>A connected arrangement of logic gates with a set of inputs and outputs, where the outputs are solely a function of the current inputs.</li>
+      <li><span class="opt-key">C</span>A circuit driven by a clock signal that changes state on every clock edge.</li>
+      <li><span class="opt-key">D</span>A sequential circuit that operates using feedback loops.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Key distinguishing features: it is a connected arrangement of logic gates, has inputs and outputs, and — critically — does NOT contain a memory component.</div>
+  </div>
+
+  <!-- Q38 -->
+  <div class="q-block">
+    <div class="q-number">Question 38</div>
+    <p class="q-text">What critical component does a combinational circuit NOT contain, distinguishing it from a sequential circuit?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Logic gates</li>
+      <li><span class="opt-key">B</span>Input lines</li>
+      <li><span class="opt-key">C</span>A memory component to save the state of the circuit</li>
+      <li><span class="opt-key">D</span>Output lines</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explicitly states a combinational circuit "doesn't contain a memory component to save the state of the circuit" — this is the fundamental difference from sequential circuits.</div>
+  </div>
+
+  <!-- Q39 -->
+  <div class="q-block">
+    <div class="q-number">Question 39</div>
+    <p class="q-text">In a combinational circuit described by a truth table, what do the N input columns and M output columns represent?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>N represents the number of gates; M represents the number of flip-flops.</li>
+      <li><span class="opt-key">B</span>N represents the input variables; M represents the output variables (each output is a Boolean function).</li>
+      <li><span class="opt-key">C</span>N represents the timing constraints; M represents the power consumption levels.</li>
+      <li><span class="opt-key">D</span>N represents the rows; M represents the state transitions.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The truth table of a combinational circuit has N columns for the n input variables and M columns for the m output variables. Every output is a Boolean function of the inputs.</div>
+  </div>
+
+  <!-- Q40 -->
+  <div class="q-block">
+    <div class="q-number">Question 40</div>
+    <p class="q-text">What does the design procedure for combinational circuits start and end with, respectively?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Starts with a logic diagram; ends with a verbal problem statement.</li>
+      <li><span class="opt-key">B</span>Starts with the verbal outline of the problem; ends with a logic circuit diagram.</li>
+      <li><span class="opt-key">C</span>Starts with a truth table; ends with a K-Map.</li>
+      <li><span class="opt-key">D</span>Starts with Boolean equations; ends with a silicon layout.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The design procedure "starts from the verbal outline of the problem and ends in a logic circuit diagram." The verbal description is the starting point; the gate-level diagram is the final deliverable.</div>
+  </div>
+
+  <!-- Q41 -->
+  <div class="q-block">
+    <div class="q-number">Question 41</div>
+    <p class="q-text">What are the five steps in the design procedure for combinational circuits, in the correct order?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Draw logic diagram → Simplify functions → Derive truth table → State problem → Assign symbols</li>
+      <li><span class="opt-key">B</span>State problem → Assign letter symbols → Derive truth table → Obtain simplified Boolean functions → Draw logic diagram</li>
+      <li><span class="opt-key">C</span>Build circuit → Test circuit → Write Boolean functions → Draw truth table → Define the problem</li>
+      <li><span class="opt-key">D</span>Assign symbols → Draw K-Map → Simplify → Verify → Implement in hardware</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The five ordered steps: (1) State problem, (2) Assign letter symbols to I/O, (3) Derive truth table, (4) Obtain simplified Boolean functions for each output, (5) Draw the logic diagram.</div>
+  </div>
+
+  <!-- Q42 -->
+  <div class="q-block">
+    <div class="q-number">Question 42</div>
+    <p class="q-text">What is a Half-Adder?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A combinational circuit that adds three bits and produces a sum and carry output.</li>
+      <li><span class="opt-key">B</span>A combinational circuit responsible for the addition of two binary digits, producing a Sum and a Carry.</li>
+      <li><span class="opt-key">C</span>A sequential circuit that accumulates binary values over multiple clock cycles.</li>
+      <li><span class="opt-key">D</span>A circuit that subtracts one binary digit from another.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A half-adder adds exactly TWO binary digits (not three). It is called "half" because it cannot handle an incoming carry from a previous stage — a full-adder handles three bits.</div>
+  </div>
+
+  <!-- Q43 -->
+  <div class="q-block">
+    <div class="q-number">Question 43</div>
+    <p class="q-text">In a Half-Adder, what are the formal names for the two input variables?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Sum and Carry</li>
+      <li><span class="opt-key">B</span>Minuend and Subtrahend</li>
+      <li><span class="opt-key">C</span>Augend and Addend</li>
+      <li><span class="opt-key">D</span>Multiplicand and Multiplier</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture specifies: "the input variables of a half-adder are called the augend and addend bits." The outputs are Sum (S) and Carry (C).</div>
+  </div>
+
+  <!-- Q44 -->
+  <div class="q-block">
+    <div class="q-number">Question 44</div>
+    <p class="q-text">What is the Boolean expression for the Sum output (S) of a Half-Adder in terms of inputs x and y?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>S = xy</li>
+      <li><span class="opt-key">B</span>S = x + y</li>
+      <li><span class="opt-key">C</span>S = x'y + xy' = x ⊕ y</li>
+      <li><span class="opt-key">D</span>S = x'y' + xy</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The Sum of a half-adder is the XOR of the two inputs: S = x'y + xy' = x ⊕ y. The Carry is simply the AND: C = xy.</div>
+  </div>
+
+  <!-- Q45 -->
+  <div class="q-block">
+    <div class="q-number">Question 45</div>
+    <p class="q-text">What is the Boolean expression for the Carry output (C) of a Half-Adder?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>C = x + y</li>
+      <li><span class="opt-key">B</span>C = x ⊕ y</li>
+      <li><span class="opt-key">C</span>C = x'y'</li>
+      <li><span class="opt-key">D</span>C = xy</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A carry is only produced when BOTH inputs are 1. Thus C = xy (AND operation). A carry of 1 occurs only when adding 1+1=10₂.</div>
+  </div>
+
+  <!-- Q46 -->
+  <div class="q-block">
+    <div class="q-number">Question 46</div>
+    <p class="q-text">How does a Full-Adder differ from a Half-Adder in terms of inputs and function?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A full-adder has two inputs and one output; a half-adder has three inputs and two outputs.</li>
+      <li><span class="opt-key">B</span>A full-adder forms the arithmetic sum of three input bits (two significant bits plus a carry-in); a half-adder adds only two bits.</li>
+      <li><span class="opt-key">C</span>A full-adder adds two 4-bit numbers; a half-adder adds two 1-bit numbers.</li>
+      <li><span class="opt-key">D</span>A full-adder uses XOR gates; a half-adder uses NAND gates exclusively.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A full-adder takes THREE inputs: two significant bits (x, y) plus a carry-in (z) from a previous stage. It still produces two outputs: Sum and Carry.</div>
+  </div>
+
+  <!-- Q47 -->
+  <div class="q-block">
+    <div class="q-number">Question 47</div>
+    <p class="q-text">How many inputs and outputs does a Full-Adder have?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>2 inputs, 1 output</li>
+      <li><span class="opt-key">B</span>2 inputs, 2 outputs</li>
+      <li><span class="opt-key">C</span>3 inputs, 2 outputs</li>
+      <li><span class="opt-key">D</span>4 inputs, 3 outputs</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A full-adder has 3 inputs (x, y, z where z is the carry-in) and 2 outputs (Sum S and Carry-out C).</div>
+  </div>
+
+  <!-- Q48 -->
+  <div class="q-block">
+    <div class="q-number">Question 48</div>
+    <p class="q-text">What is the Boolean expression for the Sum output (S) of a Full-Adder?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>S = xy + z</li>
+      <li><span class="opt-key">B</span>S = x ⊕ y ⊕ z</li>
+      <li><span class="opt-key">C</span>S = (x + y) · z</li>
+      <li><span class="opt-key">D</span>S = xyz</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The full-adder sum is a three-variable XOR: S = x ⊕ y ⊕ z. The carry-out is: C = xy + (x⊕y)z.</div>
+  </div>
+
+  <!-- Q49 -->
+  <div class="q-block">
+    <div class="q-number">Question 49</div>
+    <p class="q-text">How many Half-Adders are needed to implement one Full-Adder?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>One</li>
+      <li><span class="opt-key">B</span>Two</li>
+      <li><span class="opt-key">C</span>Three</li>
+      <li><span class="opt-key">D</span>Four</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explicitly states: "Two half-adders are needed to implement a full-adder." The circuit diagram shows Half-Adder 1 and Half-Adder 2 connected with an OR gate for the carry.</div>
+  </div>
+
+  <!-- Q50 -->
+  <div class="q-block">
+    <div class="q-number">Question 50</div>
+    <p class="q-text">Which of the following best describes the Block Diagram of a combinational circuit as shown in the lecture?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A single flip-flop with feedback from Q̄ to input</li>
+      <li><span class="opt-key">B</span>A box labeled "Combinational Circuit" with N input arrows entering from the left and M output arrows exiting to the right</li>
+      <li><span class="opt-key">C</span>A clock-driven circuit with N registers connected in a pipeline</li>
+      <li><span class="opt-key">D</span>A truth table with N rows representing all possible input combinations</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The block diagram simply shows the "black box" abstraction: N input variables entering the combinational circuit block and M output variables leaving it.</div>
+  </div>
+
+  <!-- Q51 -->
+  <div class="q-block">
+    <div class="q-number">Question 51</div>
+    <p class="q-text">According to the lecture, what is sufficient for verification when designing a combinational circuit?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Only a physical prototype built with real gates</li>
+      <li><span class="opt-key">B</span>Only a software simulation running thousands of test vectors</li>
+      <li><span class="opt-key">C</span>The Boolean functions or the truth table</li>
+      <li><span class="opt-key">D</span>A timing diagram showing all signal transitions</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states: "The Boolean functions or the truth table is sufficient for verification." These two mathematical descriptions fully characterize the circuit behavior.</div>
+  </div>
+
+  <!-- Q52 -->
+  <div class="q-block">
+    <div class="q-number">Question 52</div>
+    <p class="q-text">What is the Carry-out expression (C) for the Full-Adder in terms of inputs x, y, z?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>C = x + y + z</li>
+      <li><span class="opt-key">B</span>C = x'y'z'</li>
+      <li><span class="opt-key">C</span>C = xy + (x ⊕ y)z</li>
+      <li><span class="opt-key">D</span>C = xyz'</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The carry-out is 1 when at least two of the three inputs are 1: C = xy + (x⊕y)z. This can also be written as C = x'yz + xy'z + xyz' + xyz.</div>
+  </div>
+
+
+  <!-- ══ SANFOUNDRY ADDITIONS – SECTION 3 ══ -->
+  <div class="q-block">
+    <div class="q-number">Question S3-01 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What are the basic building blocks of the arithmetic unit in a digital computer?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Subtractors</li>
+      <li><span class="opt-key">B</span>Adders</li>
+      <li><span class="opt-key">C</span>Multiplexers</li>
+      <li><span class="opt-key">D</span>Comparators</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Adders are the fundamental building blocks of the arithmetic unit. A parallel adder is constructed with full-adder circuits connected in cascade. By controlling inputs, it can perform different arithmetic operations.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S3-02 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">How many types of circuits does a complete digital system consist of?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>2 types (combinational and sequential)</li>
+      <li><span class="opt-key">B</span>3 types</li>
+      <li><span class="opt-key">C</span>4 types</li>
+      <li><span class="opt-key">D</span>5 types</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A digital system consists of exactly two types of circuits: (1) Combinational logic circuits — output depends only on present inputs, and (2) Sequential logic circuits — output depends on present AND past inputs/states.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S3-03 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The logic circuits whose outputs at any instant of time depend not only on the present input but also on past outputs are called:</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Combinational circuits</li>
+      <li><span class="opt-key">B</span>Sequential circuits</li>
+      <li><span class="opt-key">C</span>Arithmetic circuits</li>
+      <li><span class="opt-key">D</span>Decoder circuits</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Sequential circuits have outputs that feed back to the inputs, so the output depends on both present AND past states. Combinational circuits depend only on current inputs — they have no memory.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S3-04 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">When logic gates are connected to form a logic network used to evaluate a Boolean expression, it is called a:</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Combinational logic circuit</li>
+      <li><span class="opt-key">B</span>Sequential logic circuit</li>
+      <li><span class="opt-key">C</span>Systematic circuit</li>
+      <li><span class="opt-key">D</span>Hardwired circuit</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A combinational circuit comprises logic gates connected to evaluate a Boolean expression. Unlike sequential circuits, it has no feedback or memory — its output depends entirely on the current set of inputs.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S3-05 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">In Sum-of-Products (SOP) form, the circuit implementation uses which gate arrangement?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>OR gates feeding into AND gates (2-level OR-AND)</li>
+      <li><span class="opt-key">B</span>AND gates feeding into an OR gate (2-level AND-OR)</li>
+      <li><span class="opt-key">C</span>Only NAND gates in a single level</li>
+      <li><span class="opt-key">D</span>XOR gates feeding into a NOT gate</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>SOP (Sum of Products = AND terms ORed together) maps directly to a 2-level AND-OR circuit: first level consists of AND gates (one per product term), and the second level is a single OR gate combining all products.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S3-06 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What is the output expression X for a circuit where an AND gate on A' and B' feeds an OR gate together with another AND gate on A and B?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>X = AB' + A'B</li>
+      <li><span class="opt-key">B</span>X = (AB)' + AB</li>
+      <li><span class="opt-key">C</span>X = (AB)' + A'B'</li>
+      <li><span class="opt-key">D</span>X = A'B' + AB</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>AND gate 1 output = A'B'; AND gate 2 output = AB; OR gate output = A'B' + AB = XNOR(A,B). This produces a 1 when both inputs are equal — the equivalence (XNOR) function.</div>
+  </div>
+
+</div><!-- end sec-3 -->
+
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║   SECTION 4 — DIGITAL COMPONENTS                ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<div class="sec-4">
+  <div class="section-header">
+    <div class="section-icon">④</div>
+    <div class="section-title-group">
+      <div class="section-label">Lecture 4</div>
+      <div class="section-title">Digital Components (ICs, Decoders &amp; Encoders)</div>
+    </div>
+    <div class="section-count">24</div>
+  </div>
+
+  <!-- Q53 -->
+  <div class="q-block">
+    <div class="q-number">Question 53</div>
+    <p class="q-text">What is an Integrated Circuit (IC)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A large printed circuit board containing hundreds of discrete components.</li>
+      <li><span class="opt-key">B</span>A small silicon semiconductor chip containing circuits (made up of gates) with external pins as inputs and outputs, bearing a unique numeric ID.</li>
+      <li><span class="opt-key">C</span>A type of memory device that stores digital information permanently.</li>
+      <li><span class="opt-key">D</span>A programmable device that can be reconfigured after manufacture.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Key IC characteristics from the lecture: small silicon chip, external pins (I/O), circuits made of gates inside, and a unique numeric ID printed on its surface.</div>
+  </div>
+
+  <!-- Q54 -->
+  <div class="q-block">
+    <div class="q-number">Question 54</div>
+    <p class="q-text">IC families are classified according to the number of circuits (gates) they can hold. Which classification holds less than 10 gates?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>MSI (Medium Scale Integration)</li>
+      <li><span class="opt-key">B</span>LSI (Large Scale Integration)</li>
+      <li><span class="opt-key">C</span>SSI (Small Scale Integration)</li>
+      <li><span class="opt-key">D</span>VLSI (Very Large Scale Integration)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>SSI = Small Scale Integration = fewer than 10 gates. MSI = 10–200 gates. LSI = 200 to a few thousand. VLSI = thousands of gates.</div>
+  </div>
+
+  <!-- Q55 -->
+  <div class="q-block">
+    <div class="q-number">Question 55</div>
+    <p class="q-text">How many gates does a Medium Scale Integration (MSI) chip hold?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Less than 10 gates</li>
+      <li><span class="opt-key">B</span>10 to 200 gates</li>
+      <li><span class="opt-key">C</span>200 to a few thousand gates</li>
+      <li><span class="opt-key">D</span>Thousands and thousands of gates</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The IC scale hierarchy: SSI &lt;10, MSI 10–200, LSI 200–few thousands, VLSI thousands+. MSI (Medium) sits in the middle range of 10 to 200 gates.</div>
+  </div>
+
+  <!-- Q56 -->
+  <div class="q-block">
+    <div class="q-number">Question 56</div>
+    <p class="q-text">What are the two classifications criteria for ICs as stated in the lecture?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Price and reliability</li>
+      <li><span class="opt-key">B</span>Their logic operations (what job it performs) and circuit technology (what materials/processes it is made of)</li>
+      <li><span class="opt-key">C</span>Power consumption and operating frequency</li>
+      <li><span class="opt-key">D</span>Package type and pin count</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>ICs are classified by: (1) their logic operations — what job it will perform, and (2) circuit technology — what technologies the chip is made up of.</div>
+  </div>
+
+  <!-- Q57 -->
+  <div class="q-block">
+    <div class="q-number">Question 57</div>
+    <p class="q-text">Which IC circuit technology is known as the "Standard logic family" and stands for Transistor Logic?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>ECL (Emitter Coupled Logic)</li>
+      <li><span class="opt-key">B</span>MOS (Metal Oxide Semiconductor)</li>
+      <li><span class="opt-key">C</span>TTL (Transistor Transistor Logic)</li>
+      <li><span class="opt-key">D</span>CMOS (Complementary Metal Oxide Semiconductor)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>TTL = Transistor Logic and is explicitly described in the lecture as the "Standard logic family." The other families have specialized advantages (speed, density, power).</div>
+  </div>
+
+  <!-- Q58 -->
+  <div class="q-block">
+    <div class="q-number">Question 58</div>
+    <p class="q-text">Which circuit technology has the advantage of being used in systems requiring high-speed operations?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>TTL</li>
+      <li><span class="opt-key">B</span>ECL (Emitter Coupled Logic)</li>
+      <li><span class="opt-key">C</span>MOS</li>
+      <li><span class="opt-key">D</span>CMOS</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states ECL "has advantage in systems requiring high speed operations." ECL is the fastest of the four technologies listed.</div>
+  </div>
+
+  <!-- Q59 -->
+  <div class="q-block">
+    <div class="q-number">Question 59</div>
+    <p class="q-text">Which circuit technology is characterized by low power consumption?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>TTL</li>
+      <li><span class="opt-key">B</span>ECL</li>
+      <li><span class="opt-key">C</span>MOS</li>
+      <li><span class="opt-key">D</span>CMOS</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>CMOS (Complementary Metal Oxide Semiconductor) is known for low power consumption. MOS has high component capacity (heat conductor). CMOS is dominant in modern portable electronics for this reason.</div>
+  </div>
+
+  <!-- Q60 -->
+  <div class="q-block">
+    <div class="q-number">Question 60</div>
+    <p class="q-text">What is a decoder in digital logic?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A combinational circuit that converts binary information from n coded inputs to a maximum of 2ⁿ unique outputs.</li>
+      <li><span class="opt-key">B</span>A sequential circuit that decodes serial data into parallel form.</li>
+      <li><span class="opt-key">C</span>A circuit that compresses multiple input signals into a single output.</li>
+      <li><span class="opt-key">D</span>A device that converts analog signals into digital binary values.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A decoder converts high-density data (n coded inputs) to low-density data (up to 2ⁿ unique outputs). Example: a 2-to-4 decoder has 2 inputs and 4 outputs.</div>
+  </div>
+
+  <!-- Q61 -->
+  <div class="q-block">
+    <div class="q-number">Question 61</div>
+    <p class="q-text">In the naming convention "n-to-m-line decoder," what is the relationship between n and m?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>m must always equal n</li>
+      <li><span class="opt-key">B</span>m must be greater than 2ⁿ</li>
+      <li><span class="opt-key">C</span>m ≤ 2ⁿ</li>
+      <li><span class="opt-key">D</span>n must always be greater than m</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>In an n-to-m-line decoder, n is the number of inputs and m is the number of outputs where m ≤ 2ⁿ. For a 2-input decoder, at most 4 outputs (2² = 4); for 3 inputs, at most 8 outputs.</div>
+  </div>
+
+  <!-- Q62 -->
+  <div class="q-block">
+    <div class="q-number">Question 62</div>
+    <p class="q-text">Commercial decoders include one or more Enable inputs (E). What is the typical behavior when E = 0?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The decoder is enabled and operates normally.</li>
+      <li><span class="opt-key">B</span>The decoder is disabled and all outputs are inactive.</li>
+      <li><span class="opt-key">C</span>The decoder toggles between enabled and disabled states.</li>
+      <li><span class="opt-key">D</span>The decoder produces inverted outputs.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states: "E=1 the decoder is enabled and E=0 the decoder is disabled." Enable inputs act as an on/off switch for the entire decoder.</div>
+  </div>
+
+  <!-- Q63 -->
+  <div class="q-block">
+    <div class="q-number">Question 63</div>
+    <p class="q-text">Why is it more economical to use NAND gates in a decoder implementation?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Because NAND gates use fewer transistors than AND gates.</li>
+      <li><span class="opt-key">B</span>Because NAND gates produce the AND operation with an inverted output, making it economical to generate decoder outputs in their complemented form.</li>
+      <li><span class="opt-key">C</span>Because NAND gates are universally compatible with all IC families.</li>
+      <li><span class="opt-key">D</span>Because NAND gates eliminate the need for an enable input.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture explains: "NAND gate produces the AND operation with an inverted output, it becomes more economical to generate the decoder outputs in their complemented form."</div>
+  </div>
+
+  <!-- Q64 -->
+  <div class="q-block">
+    <div class="q-number">Question 64</div>
+    <p class="q-text">What is an encoder in digital logic?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A circuit with n inputs and 2ⁿ outputs that activates a unique output for each input combination.</li>
+      <li><span class="opt-key">B</span>A digital circuit that performs the inverse operation of the decoder: it has 2ⁿ inputs and n outputs, converting low-density data to high-density data.</li>
+      <li><span class="opt-key">C</span>A sequential device that encodes analog signals into PCM format.</li>
+      <li><span class="opt-key">D</span>A memory device that stores encoded data until read by a processor.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>An encoder is the inverse of a decoder: it has 2ⁿ inputs and n outputs. It converts low-density data (many lines, one active) to high-density data (binary code). Example: octal-to-binary encoder.</div>
+  </div>
+
+  <!-- Q65 -->
+  <div class="q-block">
+    <div class="q-number">Question 65</div>
+    <p class="q-text">In an octal-to-binary encoder, how many inputs and outputs does it have?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>3 inputs, 8 outputs</li>
+      <li><span class="opt-key">B</span>8 inputs, 3 outputs</li>
+      <li><span class="opt-key">C</span>4 inputs, 16 outputs</li>
+      <li><span class="opt-key">D</span>16 inputs, 4 outputs</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Octal = 8 values. An octal-to-binary encoder has 8 inputs (D₀–D₇, one per octal digit) and 3 binary outputs (A₂A₁A₀) since 2³ = 8.</div>
+  </div>
+
+  <!-- Q66 -->
+  <div class="q-block">
+    <div class="q-number">Question 66</div>
+    <p class="q-text">Decoder expansion refers to building a larger decoder from smaller ones. How would you build a 3-to-8-line decoder using smaller units?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Using four 1-to-2-line decoders connected in series</li>
+      <li><span class="opt-key">B</span>Using two 2-to-4-line decoders, with the most significant input bit controlling the Enable of each decoder</li>
+      <li><span class="opt-key">C</span>Using three 1-to-2-line decoders connected in parallel</li>
+      <li><span class="opt-key">D</span>Using one 4-to-16-line decoder with 8 outputs disabled</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture shows a 3-to-8 decoder built from two 2×4 decoders. The most significant input bit (A₂) is fed to an inverter and used to enable one decoder (for A₂=0) and enable the other directly (for A₂=1).</div>
+  </div>
+
+  <!-- Q67 -->
+  <div class="q-block">
+    <div class="q-number">Question 67</div>
+    <p class="q-text">What direction does data density flow in a decoder versus an encoder?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Decoder: low density → high density; Encoder: high density → low density</li>
+      <li><span class="opt-key">B</span>Decoder: high density → low density; Encoder: low density → high density</li>
+      <li><span class="opt-key">C</span>Both convert from high density to low density</li>
+      <li><span class="opt-key">D</span>Both convert from low density to high density</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Decoder: n inputs (high density, compact binary code) → up to 2ⁿ outputs (low density, one-hot). Encoder: the reverse — 2ⁿ inputs (low density) → n outputs (high density binary).</div>
+  </div>
+
+  <!-- Q68 -->
+  <div class="q-block">
+    <div class="q-number">Question 68</div>
+    <p class="q-text">Which IC technology is characterized by having a high component capacity and acts as a heat conductor?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>TTL</li>
+      <li><span class="opt-key">B</span>ECL</li>
+      <li><span class="opt-key">C</span>MOS (Metal Oxide Semiconductor)</li>
+      <li><span class="opt-key">D</span>CMOS</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture describes MOS as having "high component capacity (heat conductor)." MOS technology can pack many components but generates heat, unlike CMOS which is low-power.</div>
+  </div>
+
+
+  <!-- ══ SANFOUNDRY ADDITIONS – SECTION 4 ══ -->
+  <div class="q-block">
+    <div class="q-number">Question S4-01 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A decoder converts n coded input lines to a maximum of how many unique output lines?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>n output lines</li>
+      <li><span class="opt-key">B</span>n² output lines</li>
+      <li><span class="opt-key">C</span>2n output lines</li>
+      <li><span class="opt-key">D</span>2ⁿ output lines</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A decoder with n inputs can activate up to 2ⁿ unique outputs (one per unique binary input combination). Example: 2-to-4 decoder: 2 inputs → 2² = 4 outputs; 3-to-8 decoder: 3 inputs → 2³ = 8 outputs.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-02 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What are the building blocks (primary gates) used to construct an encoder?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>NOT gates</li>
+      <li><span class="opt-key">B</span>OR gates</li>
+      <li><span class="opt-key">C</span>AND gates</li>
+      <li><span class="opt-key">D</span>NAND gates</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Encoders are made up of OR gates. Each output bit of the encoder is formed by ORing together all input lines where that bit should be 1 (based on the encoding scheme, e.g., octal-to-binary).</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-03 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which type of circuit is a decoder classified as?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Sequential circuit</li>
+      <li><span class="opt-key">B</span>Combinational circuit</li>
+      <li><span class="opt-key">C</span>Logical circuit with memory</li>
+      <li><span class="opt-key">D</span>Clocked synchronous circuit</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A decoder is a combinational circuit — its output depends only on the current state of its inputs. It has no memory and does not require a clock signal for its basic operation.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-04 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The conversion of BCD to a seven-segment display is an example of which process?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Encoding process</li>
+      <li><span class="opt-key">B</span>Decoding process</li>
+      <li><span class="opt-key">C</span>Comparing process</li>
+      <li><span class="opt-key">D</span>Multiplexing process</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>BCD-to-seven-segment is decoding: it takes a 4-bit BCD code (high density) and translates it into 7 individual segment control signals (low density / one-hot-like), which is exactly what a decoder does.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-05 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">How many inputs does a decimal-to-BCD encoder have?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>4 inputs</li>
+      <li><span class="opt-key">B</span>8 inputs</li>
+      <li><span class="opt-key">C</span>10 inputs</li>
+      <li><span class="opt-key">D</span>16 inputs</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Decimal has 10 digits (0 through 9), so a decimal-to-BCD encoder has 10 input lines (one per decimal digit) and 4 output lines (since 4 bits are needed for BCD: 2⁴ = 16 ≥ 10).</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-06 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What does the abbreviation MOS stand for in the context of IC circuit technology?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Metallic Oxide Semiconductor</li>
+      <li><span class="opt-key">B</span>Metal Oxygen Semiconductor</li>
+      <li><span class="opt-key">C</span>Metal Oxide Semiconductor</li>
+      <li><span class="opt-key">D</span>Metallic Oxygen Semiconductor</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>MOS = Metal Oxide Semiconductor. The three-layer structure: Metal gate (conductor), Oxide insulator (SiO₂), Semiconductor substrate (silicon). This technology enables high component density.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-07 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Among the TTL logic sub-families, which has the highest maximum clock frequency?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>S-TTL (Schottky)</li>
+      <li><span class="opt-key">B</span>AS-TTL (Advanced Schottky)</li>
+      <li><span class="opt-key">C</span>LS-TTL (Low Power Schottky)</li>
+      <li><span class="opt-key">D</span>HCMOS</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>AS-TTL (Advanced Schottky TTL) achieves the highest maximum clock frequency at approximately 105 MHz. S-TTL achieves 100 MHz. HCMOS operates at around 50 MHz. AS-TTL's Schottky clamping plus advanced processing gives it the speed advantage.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S4-08 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which of the following combinations of logic gates can decode the binary number 1101?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>One 4-input AND gate</li>
+      <li><span class="opt-key">B</span>One 4-input AND gate and one inverter</li>
+      <li><span class="opt-key">C</span>One 4-input AND gate and one OR gate</li>
+      <li><span class="opt-key">D</span>One 4-input NAND gate and one inverter</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>To decode 1101: bits D₃=1, D₂=1, D₁=0, D₀=1. Bits D₃, D₂, D₀ go directly to the AND gate; D₁=0 must be inverted first (via inverter) to give 1 at the AND input. Output is HIGH only for input 1101.</div>
+  </div>
+
+</div><!-- end sec-4 -->
+
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║   SECTION 5 — FLIP FLOPS                        ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<div class="sec-5">
+  <div class="section-header">
+    <div class="section-icon">⑤</div>
+    <div class="section-title-group">
+      <div class="section-label">Lecture 5</div>
+      <div class="section-title">Flip Flops</div>
+    </div>
+    <div class="section-count">31</div>
+  </div>
+
+  <!-- Q69 -->
+  <div class="q-block">
+    <div class="q-number">Question 69</div>
+    <p class="q-text">What is a flip-flop (binary cell)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A combinational circuit that adds two binary digits.</li>
+      <li><span class="opt-key">B</span>A binary cell capable of storing one bit of information, with two outputs for the normal and complement values.</li>
+      <li><span class="opt-key">C</span>A multi-bit register that stores an entire byte of data.</li>
+      <li><span class="opt-key">D</span>A clock generator that produces square wave pulses.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A flip-flop: (1) is a binary cell, (2) stores exactly 1 bit, (3) has two outputs — one for the normal value (Q) and one for the complement (Q̄).</div>
+  </div>
+
+  <!-- Q70 -->
+  <div class="q-block">
+    <div class="q-number">Question 70</div>
+    <p class="q-text">What happens to the stored binary state of a flip-flop between clock pulses?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>It continuously toggles between 0 and 1.</li>
+      <li><span class="opt-key">B</span>It gradually decays to 0 if not refreshed.</li>
+      <li><span class="opt-key">C</span>It maintains (holds) its binary state until directed by a clock pulse to switch.</li>
+      <li><span class="opt-key">D</span>It resets to 0 after a fixed time delay.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A key property of flip-flops: they are latching storage elements. The state is maintained indefinitely until a clock pulse (or control signal) causes a state change.</div>
+  </div>
+
+  <!-- Q71 -->
+  <div class="q-block">
+    <div class="q-number">Question 71</div>
+    <p class="q-text">What is the most common type of sequential circuit?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Asynchronous sequential circuit</li>
+      <li><span class="opt-key">B</span>Combinational circuit with feedback</li>
+      <li><span class="opt-key">C</span>Synchronous sequential circuit</li>
+      <li><span class="opt-key">D</span>Ripple counter circuit</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states: "The most common type of sequential circuit is the synchronous type." Synchronous circuits use a clock signal to coordinate all state changes.</div>
+  </div>
+
+  <!-- Q72 -->
+  <div class="q-block">
+    <div class="q-number">Question 72</div>
+    <p class="q-text">How is synchronization achieved in a synchronous sequential circuit?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>By using feedback loops from the output back to the input of logic gates.</li>
+      <li><span class="opt-key">B</span>By a timing device called a clock pulse generator that produces a periodic train of clock pulses.</li>
+      <li><span class="opt-key">C</span>By using a master-slave configuration of two flip-flops.</li>
+      <li><span class="opt-key">D</span>By ensuring all gate delays are exactly equal across the circuit.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Synchronization is achieved by a clock pulse generator — a timing device producing a periodic train of clock pulses distributed throughout the circuit.</div>
+  </div>
+
+  <!-- Q73 -->
+  <div class="q-block">
+    <div class="q-number">Question 73</div>
+    <p class="q-text">In a synchronous sequential circuit, when are storage elements (flip-flops) affected by input signals?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Continuously, whenever any input changes</li>
+      <li><span class="opt-key">B</span>Only at discrete instants of time — with the arrival of the synchronization (clock) pulse</li>
+      <li><span class="opt-key">C</span>Only when the power supply voltage drops below a threshold</li>
+      <li><span class="opt-key">D</span>Only after a specific time delay following the input change</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Synchronous circuits employ signals that affect storage elements "only at discrete instants of time" — specifically with the arrival of the synchronization (clock up) pulse.</div>
+  </div>
+
+  <!-- Q74 -->
+  <div class="q-block">
+    <div class="q-number">Question 74</div>
+    <p class="q-text">What are the four types of flip-flops listed in the lecture?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A, B, C, and D flip-flops</li>
+      <li><span class="opt-key">B</span>SR, D, JK, and T flip-flops</li>
+      <li><span class="opt-key">C</span>Set, Reset, Toggle, and Hold flip-flops</li>
+      <li><span class="opt-key">D</span>Latch, Edge-triggered, Master-slave, and Pulse-triggered</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture lists exactly four types: SR Flip-Flop, D Flip-Flop, JK Flip-Flop, and T Flip-Flop. Each differs in number of inputs and how inputs affect the binary state.</div>
+  </div>
+
+  <!-- Q75 -->
+  <div class="q-block">
+    <div class="q-number">Question 75</div>
+    <p class="q-text">What are the three inputs of an SR Flip-Flop and its output?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Inputs: J, K, Clock; Output: Q</li>
+      <li><span class="opt-key">B</span>Inputs: S (Set), R (Reset), C (Clock); Output: Q</li>
+      <li><span class="opt-key">C</span>Inputs: D, Enable, Clock; Output: Q</li>
+      <li><span class="opt-key">D</span>Inputs: T, Preset, Clear; Output: Q</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>SR Flip-Flop has three inputs: S (for Set), R (for Reset), and C (for Clock), and one primary output Q. It may also have a complemented output Q̄.</div>
+  </div>
+
+  <!-- Q76 -->
+  <div class="q-block">
+    <div class="q-number">Question 76</div>
+    <p class="q-text">In the SR Flip-Flop characteristic table, what does the condition S=1, R=0 produce?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>No change: Q(t+1) = Q(t)</li>
+      <li><span class="opt-key">B</span>Clear to 0: Q(t+1) = 0</li>
+      <li><span class="opt-key">C</span>Set to 1: Q(t+1) = 1</li>
+      <li><span class="opt-key">D</span>Indeterminate: Q(t+1) = ?</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>SR characteristic table: S=0,R=0 → No change; S=0,R=1 → Clear to 0; S=1,R=0 → Set to 1; S=1,R=1 → Indeterminate (forbidden).</div>
+  </div>
+
+  <!-- Q77 -->
+  <div class="q-block">
+    <div class="q-number">Question 77</div>
+    <p class="q-text">Why is the SR flip-flop seldom used in practice?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Because it requires too many transistors to build.</li>
+      <li><span class="opt-key">B</span>Because it operates too slowly compared to other flip-flop types.</li>
+      <li><span class="opt-key">C</span>Because the S=R=1 condition produces an indeterminate (undefined) next state, making it difficult to manage.</li>
+      <li><span class="opt-key">D</span>Because it cannot be used in synchronous circuits.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The indeterminate condition (S=R=1 is forbidden) makes the SR flip-flop "difficult to manage and therefore seldom used in practice," according to the lecture.</div>
+  </div>
+
+  <!-- Q78 -->
+  <div class="q-block">
+    <div class="q-number">Question 78</div>
+    <p class="q-text">How is the D Flip-Flop constructed from an SR Flip-Flop?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>By connecting the S and R inputs together directly.</li>
+      <li><span class="opt-key">B</span>By inserting an inverter between S and R inputs and assigning the symbol D to the single remaining input.</li>
+      <li><span class="opt-key">C</span>By adding a feedback path from Q̄ to the S input.</li>
+      <li><span class="opt-key">D</span>By replacing the clock input with a data input.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A D flip-flop is a modification of SR: insert an inverter between the S and R inputs so they can never be equal (always S=D, R=D'). This eliminates the indeterminate condition.</div>
+  </div>
+
+  <!-- Q79 -->
+  <div class="q-block">
+    <div class="q-number">Question 79</div>
+    <p class="q-text">What is the characteristic equation of the D Flip-Flop?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Q(t+1) = Q(t) ⊕ D</li>
+      <li><span class="opt-key">B</span>Q(t+1) = D'</li>
+      <li><span class="opt-key">C</span>Q(t+1) = D</li>
+      <li><span class="opt-key">D</span>Q(t+1) = Q(t)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The D flip-flop's characteristic equation is Q(t+1) = D. The next state equals whatever is on the D input when the clock transitions from 0 to 1.</div>
+  </div>
+
+  <!-- Q80 -->
+  <div class="q-block">
+    <div class="q-number">Question 80</div>
+    <p class="q-text">What important limitation applies to the D Flip-Flop that does not apply to the SR Flip-Flop?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The D flip-flop cannot produce a complemented output.</li>
+      <li><span class="opt-key">B</span>No input condition exists that will leave the state of the D flip-flop unchanged — every clock transition changes Q to D.</li>
+      <li><span class="opt-key">C</span>The D flip-flop requires a negative-edge clock trigger.</li>
+      <li><span class="opt-key">D</span>The D flip-flop cannot be used in synchronous circuits.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture notes: "No input condition exists that will leave the state of the D flip-flop unchanged." Every clock transition forces Q to equal D — there is no "hold" state.</div>
+  </div>
+
+  <!-- Q81 -->
+  <div class="q-block">
+    <div class="q-number">Question 81</div>
+    <p class="q-text">How does the JK Flip-Flop improve upon the SR Flip-Flop?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The JK flip-flop is faster and uses fewer transistors.</li>
+      <li><span class="opt-key">B</span>The JK flip-flop eliminates the indeterminate condition of the SR type by defining the J=K=1 condition as a toggle (complement) operation.</li>
+      <li><span class="opt-key">C</span>The JK flip-flop adds an extra enable input to control the clock.</li>
+      <li><span class="opt-key">D</span>The JK flip-flop uses only one input instead of two, simplifying the interface.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture: "The JK flip-flop is a refinement of the SR flip-flop. The indeterminate condition of the SR type is defined in the JK type." When J=K=1, the output toggles to its complement.</div>
+  </div>
+
+  <!-- Q82 -->
+  <div class="q-block">
+    <div class="q-number">Question 82</div>
+    <p class="q-text">In a JK Flip-Flop, when both J=1 and K=1, what happens on a clock transition?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The flip-flop is set to 1</li>
+      <li><span class="opt-key">B</span>The flip-flop is cleared to 0</li>
+      <li><span class="opt-key">C</span>The outputs are toggled to their complement state</li>
+      <li><span class="opt-key">D</span>The state remains unchanged</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>JK: J=0,K=0 → No change; J=0,K=1 → Clear; J=1,K=0 → Set; J=1,K=1 → Toggle (complement). The toggle condition is what distinguishes JK from SR.</div>
+  </div>
+
+  <!-- Q83 -->
+  <div class="q-block">
+    <div class="q-number">Question 83</div>
+    <p class="q-text">What is the characteristic equation of the T Flip-Flop?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Q(t+1) = T</li>
+      <li><span class="opt-key">B</span>Q(t+1) = Q(t) + T</li>
+      <li><span class="opt-key">C</span>Q(t+1) = Q(t) ⊕ T</li>
+      <li><span class="opt-key">D</span>Q(t+1) = T · Q(t)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>T Flip-Flop characteristic equation: Q(t+1) = Q(t) ⊕ T. When T=0: no change (0 XOR Q = Q); when T=1: complement (1 XOR Q = Q').</div>
+  </div>
+
+  <!-- Q84 -->
+  <div class="q-block">
+    <div class="q-number">Question 84</div>
+    <p class="q-text">What is Q(t) in the context of the flip-flop characteristic table?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The next state after the clock transition</li>
+      <li><span class="opt-key">B</span>The binary state of the Q output at a given time — the present state</li>
+      <li><span class="opt-key">C</span>The complement of the flip-flop output</li>
+      <li><span class="opt-key">D</span>The clock frequency divided by Q</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Q(t) is the present state — the binary value stored before the clock pulse. Q(t+1) is the next state — the value after the clock transition occurs.</div>
+  </div>
+
+  <!-- Q85 -->
+  <div class="q-block">
+    <div class="q-number">Question 85</div>
+    <p class="q-text">What is indicated by the arrowhead-shaped symbol in front of the clock input letter "C" on the flip-flop graphic symbol?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The clock input is an asynchronous (level-sensitive) input.</li>
+      <li><span class="opt-key">B</span>The clock input is a dynamic (edge-triggered) input.</li>
+      <li><span class="opt-key">C</span>The clock input triggers on the falling edge only.</li>
+      <li><span class="opt-key">D</span>The clock input can receive both 0 and 1 simultaneously.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states: "There is an arrowhead-shaped symbol in front of the letter C to designate a dynamic input." A dynamic input responds to edges (transitions) rather than levels.</div>
+  </div>
+
+  <!-- Q86 -->
+  <div class="q-block">
+    <div class="q-number">Question 86</div>
+    <p class="q-text">The T Flip-Flop is derived from which other flip-flop type by connecting its two inputs together?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>SR Flip-Flop with S connected to R</li>
+      <li><span class="opt-key">B</span>D Flip-Flop with D fed back from Q̄</li>
+      <li><span class="opt-key">C</span>JK Flip-Flop with J and K connected together (J=K=T)</li>
+      <li><span class="opt-key">D</span>SR Flip-Flop with both S and R driven by a single inverter</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A T flip-flop is derived from a JK flip-flop by tying J and K to the same input T. When T=0 (J=K=0): no change. When T=1 (J=K=1): toggle. The characteristic equation Q(t+1)=Q(t)⊕T confirms this.</div>
+  </div>
+
+
+  <!-- ══ SANFOUNDRY ADDITIONS – SECTION 5 ══ -->
+  <div class="q-block">
+    <div class="q-number">Question S5-01 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Latches constructed with NOR and NAND gates tend to remain in the latched condition due to which structural feature?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Low input voltages</li>
+      <li><span class="opt-key">B</span>Synchronous operation</li>
+      <li><span class="opt-key">C</span>Gate impedance</li>
+      <li><span class="opt-key">D</span>Cross coupling</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Cross coupling means the output of each gate is fed back to the input of the other gate. This feedback creates two stable states and causes the latch to "latch" (hold) its current state even when inputs are removed.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-02 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">One important practical application of the S-R flip-flop is as which of the following?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Transition pulse generator</li>
+      <li><span class="opt-key">B</span>Frequency divider</li>
+      <li><span class="opt-key">C</span>Switch debouncer</li>
+      <li><span class="opt-key">D</span>Astable oscillator</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The SR flip-flop is very effective as a switch debouncer — it eliminates the unwanted oscillating (bouncing) noise produced when mechanical switches are toggled, producing a clean single transition instead.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-03 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">In an S-R flip-flop, if Q = 0, the output state is described as:</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Set</li>
+      <li><span class="opt-key">B</span>Reset</li>
+      <li><span class="opt-key">C</span>Indeterminate</li>
+      <li><span class="opt-key">D</span>Toggled</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Convention: Q=1 → the flip-flop is in the "Set" state; Q=0 → the flip-flop is in the "Reset" (or cleared) state. The S input causes setting; the R input causes resetting.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-04 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The basic latch, in its simplest configuration, consists of which components?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Two inverters (cross-coupled)</li>
+      <li><span class="opt-key">B</span>Two comparators</li>
+      <li><span class="opt-key">C</span>Two amplifiers in series</li>
+      <li><span class="opt-key">D</span>Two adders</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The most basic latch consists of two cross-coupled inverters: if Q=0, the second inverter makes Q'=1, which feeds back to keep Q=0, creating a stable memory state.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-05 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The "D" in D flip-flop stands for which word?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Distant</li>
+      <li><span class="opt-key">B</span>Data</li>
+      <li><span class="opt-key">C</span>Desired</li>
+      <li><span class="opt-key">D</span>Delay</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>D stands for "Data." The D flip-flop stores the value on the data (D) input line each time the clock transitions. It is sometimes also informally called the "Delay" flip-flop because output follows input after one clock delay.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-06 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">How many inputs and outputs does the D flip-flop have?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>1 input and 1 output</li>
+      <li><span class="opt-key">B</span>2 inputs and 2 outputs</li>
+      <li><span class="opt-key">C</span>1 data input and 2 outputs (Q and Q')</li>
+      <li><span class="opt-key">D</span>3 inputs and 1 output</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The D flip-flop has exactly 1 data input (D) plus a clock input (C), and 2 outputs: Q (normal value) and Q' (complement). The two outputs always hold complementary values.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-07 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What is the characteristic equation of the JK Flip-Flop?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Q(n+1) = JQ(n) + K'Q(n)</li>
+      <li><span class="opt-key">B</span>Q(n+1) = J'Q(n) + KQ'(n)</li>
+      <li><span class="opt-key">C</span>Q(n+1) = JQ'(n) + KQ(n)</li>
+      <li><span class="opt-key">D</span>Q(n+1) = JQ'(n) + K'Q(n)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>JK characteristic equation: Q(n+1) = J·Q'(n) + K'·Q(n). Verify: J=0,K=0 → 0+Q(n)=Q(n) ✓ No change; J=1,K=0 → Q'(n)·1+Q(n)=1 ✓ Set; J=0,K=1 → 0+0=0 ✓ Reset; J=1,K=1 → Q'(n)+0=Q'(n) ✓ Toggle.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-08 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">In a J-K flip-flop, if J=K (tied to the same input T), the resulting flip-flop behaves as which type?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>D flip-flop</li>
+      <li><span class="opt-key">B</span>S-R flip-flop</li>
+      <li><span class="opt-key">C</span>T flip-flop</li>
+      <li><span class="opt-key">D</span>Gated latch</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>When J=K=T in a JK flip-flop: T=0 → no change (J=K=0); T=1 → toggle (J=K=1). This is exactly the T flip-flop behavior. Q(n+1) = Q(n) ⊕ T.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-09 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">On a J-K flip-flop, what is the hold (no-change) condition?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>J = 1, K = 1</li>
+      <li><span class="opt-key">B</span>J = 1, K = 0</li>
+      <li><span class="opt-key">C</span>J = 0, K = 1</li>
+      <li><span class="opt-key">D</span>J = 0, K = 0</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>JK operations: J=0,K=0 → Hold (no change); J=1,K=0 → Set; J=0,K=1 → Reset; J=1,K=1 → Toggle. The hold condition requires both J and K to be 0.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-10 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The letters J and K on the J-K flip-flop were chosen to honor whom?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>John von Neumann, pioneer of computer architecture</li>
+      <li><span class="opt-key">B</span>Jack Kilby, inventor of the integrated circuit</li>
+      <li><span class="opt-key">C</span>Jean Karnaugh, inventor of the K-Map</li>
+      <li><span class="opt-key">D</span>Joseph Karnaugh, digital design pioneer</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The J and K designations honor Jack Kilby, the inventor of the integrated circuit (IC). Kilby won the Nobel Prize in Physics in 2000 for his part in the invention of the IC. The JK flip-flop resolves the forbidden state of the SR flip-flop.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-11 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">In a J-K flip-flop with J=K=1 continuously applied, the output oscillates unpredictably. What is this condition called?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Lock-out state</li>
+      <li><span class="opt-key">B</span>Race-around condition</li>
+      <li><span class="opt-key">C</span>Conversion condition</li>
+      <li><span class="opt-key">D</span>Forbidden state</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Race-around condition occurs in level-triggered JK flip-flops when J=K=1 and the clock is HIGH for too long. The output toggles multiple times within one clock pulse, making the final state unpredictable. This is solved by master-slave or edge-triggered designs.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-12 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A Master-Slave flip-flop is also referred to as which type of flip-flop based on its triggering behavior?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Level-triggered flip-flop</li>
+      <li><span class="opt-key">B</span>Pulse-triggered flip-flop</li>
+      <li><span class="opt-key">C</span>Edge-triggered flip-flop</li>
+      <li><span class="opt-key">D</span>Asynchronous flip-flop</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Master-slave flip-flop = pulse-triggered: data is entered (captured by the master) on the rising edge of the clock, but the output does not change (slave releases) until the falling edge. The full clock pulse controls the sequence.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S5-13 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">For a positive edge-triggered S-R flip-flop, the outputs reflect the input condition at which moment?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>When the clock pulse is LOW</li>
+      <li><span class="opt-key">B</span>When the clock pulse is HIGH</li>
+      <li><span class="opt-key">C</span>When the clock pulse transitions from LOW to HIGH</li>
+      <li><span class="opt-key">D</span>When the clock pulse transitions from HIGH to LOW</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Positive edge-triggered means the flip-flop captures inputs on the rising edge (0→1 transition) of the clock. Negative edge-triggered captures on the falling edge (1→0). Level-triggered responds to the entire HIGH or LOW period.</div>
+  </div>
+
+</div><!-- end sec-5 -->
+
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║   SECTION 6 — MULTIPLEXERS & REGISTERS          ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<div class="sec-6">
+  <div class="section-header">
+    <div class="section-icon">⑥</div>
+    <div class="section-title-group">
+      <div class="section-label">Lecture 6</div>
+      <div class="section-title">Multiplexers &amp; Registers</div>
+    </div>
+    <div class="section-count">21</div>
+  </div>
+
+  <!-- Q87 -->
+  <div class="q-block">
+    <div class="q-number">Question 87</div>
+    <p class="q-text">What type of circuit is a multiplexer (MUX)?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A sequential circuit that stores and routes multi-bit data.</li>
+      <li><span class="opt-key">B</span>A combinational circuit that routes one of 2ⁿ inputs to a single output based on n selection inputs.</li>
+      <li><span class="opt-key">C</span>A decoder that converts binary inputs to a one-hot output.</li>
+      <li><span class="opt-key">D</span>A flip-flop array that selects which stored bit to output.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A MUX is a combinational circuit. Its structure: 2ⁿ data inputs, n selection inputs, and 1 output. The selection inputs determine which data input is routed to the single output.</div>
+  </div>
+
+  <!-- Q88 -->
+  <div class="q-block">
+    <div class="q-number">Question 88</div>
+    <p class="q-text">A multiplexer with 8 data inputs requires how many selection lines?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>2 selection lines</li>
+      <li><span class="opt-key">B</span>3 selection lines</li>
+      <li><span class="opt-key">C</span>4 selection lines</li>
+      <li><span class="opt-key">D</span>8 selection lines</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The formula: 2ⁿ inputs need n selection lines. 8 = 2³, so n=3 selection lines. The lecture explicitly states: "8 inputs needs 3 selection lines."</div>
+  </div>
+
+  <!-- Q89 -->
+  <div class="q-block">
+    <div class="q-number">Question 89</div>
+    <p class="q-text">How many selection lines does a 4-to-1 multiplexer require?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>1 selection line</li>
+      <li><span class="opt-key">B</span>2 selection lines</li>
+      <li><span class="opt-key">C</span>4 selection lines</li>
+      <li><span class="opt-key">D</span>3 selection lines</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>4 data inputs = 2² → n=2 selection lines. The lecture: "4 inputs need 2 selection lines." Each combination of S₁S₀ selects one of the four data inputs.</div>
+  </div>
+
+  <!-- Q90 -->
+  <div class="q-block">
+    <div class="q-number">Question 90</div>
+    <p class="q-text">In a 4-to-1 MUX, the output expression is Y = I₀S₁'S₀' + I₁S₁'S₀ + I₂S₁S₀' + I₃S₁S₀. When S₁=0 and S₀=0, which input is routed to the output?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>I₁</li>
+      <li><span class="opt-key">B</span>I₂</li>
+      <li><span class="opt-key">C</span>I₃</li>
+      <li><span class="opt-key">D</span>I₀</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>When S₁=0, S₀=0: only the term I₀·S₁'·S₀' = I₀·1·1 = I₀ is active. All other terms become 0. So Y = I₀.</div>
+  </div>
+
+  <!-- Q91 -->
+  <div class="q-block">
+    <div class="q-number">Question 91</div>
+    <p class="q-text">What role does the Enable (E) input play in a Quadruple 2-to-1 line multiplexer?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>It selects which data bank (A or B) is routed to the outputs.</li>
+      <li><span class="opt-key">B</span>When E=0, all outputs are forced to 0 regardless of selection; when E=1, the selected data bank is routed normally.</li>
+      <li><span class="opt-key">C</span>It determines the clock frequency for the multiplexer operation.</li>
+      <li><span class="opt-key">D</span>It enables or disables the carry propagation within the multiplexer.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>From the function table: E=0 → all outputs Y are 0 (regardless of S). E=1, S=0 → outputs follow input A. E=1, S=1 → outputs follow input B.</div>
+  </div>
+
+  <!-- Q92 -->
+  <div class="q-block">
+    <div class="q-number">Question 92</div>
+    <p class="q-text">What is a register in digital logic?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A single flip-flop used to store one bit of information permanently.</li>
+      <li><span class="opt-key">B</span>A group of flip-flops triggered by a common clock input, used to store multiple bits.</li>
+      <li><span class="opt-key">C</span>A combinational circuit used to convert between different number bases.</li>
+      <li><span class="opt-key">D</span>A special type of decoder that stores its output state.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture defines "the simplest register" as consisting of only flip-flops, all triggered by a common clock input. A register stores multiple bits, one per flip-flop.</div>
+  </div>
+
+  <!-- Q93 -->
+  <div class="q-block">
+    <div class="q-number">Question 93</div>
+    <p class="q-text">In the simplest register, what does the Clear (=0) input do to all the flip-flops?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>It sets all flip-flops to 1.</li>
+      <li><span class="opt-key">B</span>It toggles all flip-flops to their complement state.</li>
+      <li><span class="opt-key">C</span>It resets (clears) all flip-flops to 0.</li>
+      <li><span class="opt-key">D</span>It disconnects the flip-flops from the clock signal.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture states: "Clear=0 → all flip-flops are reset." The Clear input is "useful for cleaning the registers to all 0's prior to its clocked operation."</div>
+  </div>
+
+  <!-- Q94 -->
+  <div class="q-block">
+    <div class="q-number">Question 94</div>
+    <p class="q-text">During normal register operation, the Clear input must be maintained at which logic level?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Logic 0 (to keep flip-flops reset)</li>
+      <li><span class="opt-key">B</span>Logic 1 (to allow normal clocked operation)</li>
+      <li><span class="opt-key">C</span>Alternating between 0 and 1 on each clock cycle</li>
+      <li><span class="opt-key">D</span>Left floating (unconnected)</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture specifies: Clear "must maintain at logic 1 during normal operations." Only when Clear=0 does it reset the register; during normal use it must stay at 1.</div>
+  </div>
+
+  <!-- Q95 -->
+  <div class="q-block">
+    <div class="q-number">Question 95</div>
+    <p class="q-text">What is a shift register?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A register capable of shifting its binary information in one or both directions.</li>
+      <li><span class="opt-key">B</span>A register that can change the number of bits it stores dynamically.</li>
+      <li><span class="opt-key">C</span>A register that shifts its stored data from binary to BCD format.</li>
+      <li><span class="opt-key">D</span>A register that performs arithmetic shifts equivalent to multiplication by 10.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> A</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture defines a shift register as "a register capable of shifting its binary information in one or both directions." Its simplest form is a chain of flip-flops.</div>
+  </div>
+
+  <!-- Q96 -->
+  <div class="q-block">
+    <div class="q-number">Question 96</div>
+    <p class="q-text">What is the structural characteristic of the simplest form of a shift register?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Flip-flops connected in parallel with a shared output bus</li>
+      <li><span class="opt-key">B</span>A chain of flip-flops where the output of one flip-flop is connected to the input of the next</li>
+      <li><span class="opt-key">C</span>A ring of flip-flops connected in a circular feedback arrangement</li>
+      <li><span class="opt-key">D</span>Flip-flops with independent clocks running at different frequencies</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture: "The simplest form: consist of only a chain of flip-flops one after the other. The output of one flip-flop is connected to the input of the next flip flop."</div>
+  </div>
+
+  <!-- Q97 -->
+  <div class="q-block">
+    <div class="q-number">Question 97</div>
+    <p class="q-text">In a register with parallel load, what does the Load input control?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>The number of bits stored in the register</li>
+      <li><span class="opt-key">B</span>The action to be taken with each clock pulse (whether to load new data or hold current state)</li>
+      <li><span class="opt-key">C</span>The direction in which data is shifted</li>
+      <li><span class="opt-key">D</span>The output enable for the tri-state drivers</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture: "Load input is a control input that determines the action to be taken with each clock pulse." It decides whether new parallel data is loaded or the current state is maintained.</div>
+  </div>
+
+  <!-- Q98 -->
+  <div class="q-block">
+    <div class="q-number">Question 98</div>
+    <p class="q-text">What is the purpose of the buffer gate in the clock input of a register with parallel load?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>To invert the clock signal before it reaches the flip-flops</li>
+      <li><span class="opt-key">B</span>To reduce the power requirement from the clock generator</li>
+      <li><span class="opt-key">C</span>To delay the clock signal so flip-flops trigger sequentially</li>
+      <li><span class="opt-key">D</span>To amplify the clock signal above the standard voltage level</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The lecture: "The buffer gate in the clock input reduces the power requirement from the clock generator." Driving many flip-flops imposes a heavy load; the buffer isolates the clock source.</div>
+  </div>
+
+  <!-- Q99 -->
+  <div class="q-block">
+    <div class="q-number">Question 99</div>
+    <p class="q-text">What type of circuit is a multiplexer classified as in the lecture?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Sequential circuit with memory</li>
+      <li><span class="opt-key">B</span>Arithmetic logic unit (ALU)</li>
+      <li><span class="opt-key">C</span>An example of a combinational circuit</li>
+      <li><span class="opt-key">D</span>A clocked synchronous circuit</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The opening slide of the MUX lecture explicitly states: "A multiplexer is an example of combinational circuit." It has no memory and its output depends only on the current inputs and selection lines.</div>
+  </div>
+
+  <!-- Q100 -->
+  <div class="q-block">
+    <div class="q-number">Question 100</div>
+    <p class="q-text">Which of the following best summarizes the general formula relating the number of data inputs, selection lines, and output lines in a standard multiplexer?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A MUX has n data inputs, 2ⁿ selection lines, and 1 output.</li>
+      <li><span class="opt-key">B</span>A MUX has 2ⁿ data inputs, n selection lines, and 1 output directed to a single wire.</li>
+      <li><span class="opt-key">C</span>A MUX has 2ⁿ data inputs, 2ⁿ selection lines, and n outputs.</li>
+      <li><span class="opt-key">D</span>A MUX has n data inputs, n selection lines, and n outputs.</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>The complete MUX formula: 2ⁿ data inputs + n selection lines → 1 output. The lecture: "A 2ⁿ to 1 multiplexer has 2ⁿ inputs and n selection inputs and it directs the output to a single wire."</div>
+  </div>
+
+
+  <!-- ══ SANFOUNDRY ADDITIONS – SECTION 6 ══ -->
+  <div class="q-block">
+    <div class="q-number">Question S6-01 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What is the most accurate definition of a multiplexer?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A type of decoder that decodes several inputs and gives one output</li>
+      <li><span class="opt-key">B</span>A device that selects one of several input signals and forwards it to a single output line based on select inputs</li>
+      <li><span class="opt-key">C</span>A circuit that takes one input and distributes it to many outputs</li>
+      <li><span class="opt-key">D</span>A type of encoder that encodes several inputs and gives one output</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A MUX (multiplexer) is a data selector: it selects one of several inputs and forwards that selected input to a single output line. The selection is controlled by binary selection inputs. It is NOT a decoder or encoder.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S6-02 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A combinational circuit that selects one input from many inputs and routes it to a single output is called a:</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Encoder</li>
+      <li><span class="opt-key">B</span>Decoder</li>
+      <li><span class="opt-key">C</span>Demultiplexer</li>
+      <li><span class="opt-key">D</span>Multiplexer</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Multiplexer = "many to one" selector. Demultiplexer = "one to many" distributor. Encoder = "sparse to dense" (many inputs → fewer coded outputs). Decoder = "dense to sparse" (fewer inputs → many outputs).</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S6-03 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">The word "demultiplex" means which of the following?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>One into many</li>
+      <li><span class="opt-key">B</span>Many into one</li>
+      <li><span class="opt-key">C</span>Data distributor only</li>
+      <li><span class="opt-key">D</span>"One into many" AND "data distributor"</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> D</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>"Demultiplex" literally means "one into many." A demultiplexer is also called a data distributor because it takes a single input and routes it to one of several outputs depending on the select lines — distributing data.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S6-04 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Why is a demultiplexer called a "data distributor"?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Because it distributes many inputs into one output</li>
+      <li><span class="opt-key">B</span>Because it distributes a single input signal to one of several output lines based on the select inputs</li>
+      <li><span class="opt-key">C</span>Because it distributes clock signals to all flip-flops</li>
+      <li><span class="opt-key">D</span>Because it distributes binary numbers into decimal form</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A DEMUX receives a single input and "distributes" (routes) it to one of 2ⁿ output lines, selected by n control lines. It is the inverse of a MUX: MUX = many-to-one; DEMUX = one-to-many.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S6-05 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">Which device serves as memory in sequential circuits, allowing them to store the previous state?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>A multiplexer</li>
+      <li><span class="opt-key">B</span>A logic gate</li>
+      <li><span class="opt-key">C</span>A flip-flop</li>
+      <li><span class="opt-key">D</span>A decoder</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> C</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>Flip-flops are the memory elements in sequential circuits. D flip-flops are most commonly used for this purpose. Unlike combinational circuits, sequential circuits need memory (flip-flops) to store state information between clock cycles.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S6-06 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">A shift register is capable of which operation on the stored binary data?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>Converting binary data to BCD</li>
+      <li><span class="opt-key">B</span>Shifting binary information in one or both directions</li>
+      <li><span class="opt-key">C</span>Multiplying binary data by 10 each clock cycle</li>
+      <li><span class="opt-key">D</span>Sorting binary data from smallest to largest</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>A shift register shifts its stored bits left or right (one position per clock pulse). Shifting left by one position is equivalent to multiplying by 2; shifting right is equivalent to dividing by 2. It can shift in one or both directions.</div>
+  </div>
+
+  <div class="q-block">
+    <div class="q-number">Question S6-07 &nbsp;|&nbsp; 🔵 Sanfoundry</div>
+    <p class="q-text">What on a flip-flop symbol identifies it as a positive edge-triggered device?</p>
+    <ul class="options">
+      <li><span class="opt-key">A</span>An arrowhead with a bubble on the clock input</li>
+      <li><span class="opt-key">B</span>An arrowhead (triangle) on the clock input</li>
+      <li><span class="opt-key">C</span>A plus sign (+) on the clock input</li>
+      <li><span class="opt-key">D</span>The label "Clk" next to the input</li>
+    </ul>
+    <div class="answer-box"><span class="answer-check">✔</span><strong>Correct Answer:</strong> B</div>
+    <div class="hint-box"><div class="hint-label">💡 Hint</div>An arrowhead (triangle/dynamic indicator) on the clock input = positive edge-triggered. An arrowhead WITH a bubble (small circle) = negative edge-triggered. The arrowhead alone designates a dynamic input that responds to the rising edge of the clock.</div>
+  </div>
+
+</div><!-- end sec-6 -->
+
+</div><!-- end .main -->
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="footer">
+  Digital Logic &amp; Computer Engineering · MCQ Bank · All 6 Lectures · 100 Questions · Theory-Only
+</div>
+
+</body>
+</html>
